@@ -1299,28 +1299,67 @@ section#specs.rover-specs {
   align-items: center;
 }
 
+/* ROS 2 in the middle; Python, C++ and MATLAB each talk to the robot through it. */
+.lang-hub {
+  position: relative;
+}
+
+.lang-links {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.lang-links path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 6;
+  vector-effect: non-scaling-stroke;
+  animation: lang-flow 1.2s linear infinite;
+}
+
+@keyframes lang-flow {
+  to { stroke-dashoffset: -10; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lang-links path { animation: none; }
+}
+
 .lang-grid {
+  position: relative;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  grid-template-areas: ". python ." ". ros ." "cpp . matlab";
+  gap: clamp(20px, 3vw, 36px) 14px;
 }
 
 .lang-grid li {
-  display: grid;
-  grid-template-columns: 48px 1fr;
-  grid-template-rows: auto auto;
-  column-gap: 16px;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  padding: 18px 20px;
+  justify-content: center;
+  gap: 4px;
+  padding: 16px 10px;
+  text-align: center;
   border: 1px solid var(--line);
   border-radius: var(--radius-l);
-  background: var(--panel);
+  background: linear-gradient(var(--panel), var(--panel)), var(--bg); /* opaque: hides the link lines */
 }
 
+.lang-grid li:has(.lang-ros) { grid-area: ros; border-color: var(--accent); }
+.lang-grid li:has(.lang-python) { grid-area: python; }
+.lang-grid li:has(.lang-cplusplus) { grid-area: cpp; }
+.lang-grid li:has(.lang-matlab) { grid-area: matlab; }
+
 .lang-grid .lang-logo {
-  grid-row: 1 / 3;
-  width: 40px;
-  height: 40px;
+  width: 36px;
+  height: 36px;
+  margin-bottom: 4px;
   fill: currentColor;
 }
 
@@ -1357,11 +1396,6 @@ section#specs.rover-specs {
   }
 }
 
-@media (max-width: 420px) {
-  .lang-grid {
-    grid-template-columns: 1fr;
-  }
-}
 
 /* -------------------- Footer links -------------------- */
 .footer-links {
