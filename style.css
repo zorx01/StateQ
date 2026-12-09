@@ -977,6 +977,26 @@ a.product-more:hover {
   opacity: 1;
 }
 
+/* Still render of the robot: shows while the 3D model loads, and stays if WebGL is unavailable. */
+.model-poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+}
+
+.product-stage:has(.model-canvas.ready) .model-poster {
+  opacity: 0;
+}
+
+.product-stage.no-3d .model-canvas,
+.product-stage.no-3d .drone-hint {
+  display: none;
+}
+
 .model-canvas:active {
   cursor: grabbing;
 }

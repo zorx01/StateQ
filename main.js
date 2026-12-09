@@ -317,7 +317,7 @@ document.querySelectorAll('canvas[data-model]').forEach((canvas) => {
   const io = new IntersectionObserver(([e]) => {
     if (!e.isIntersecting) return;
     io.disconnect();
-    initViewer(canvas).catch((err) => console.warn('[StateQ] 3D model unavailable:', err));
+    initViewer(canvas).catch((err) => { canvas.closest('.product-stage')?.classList.add('no-3d'); console.warn('[StateQ] 3D model unavailable:', err); });
   }, { rootMargin: '600px 0px' });
   io.observe(canvas);
 });
