@@ -1,4 +1,6 @@
+# All crawlers, including AI assistants and search agents, may read the whole site.
 User-agent: *
 Allow: /
 
+# Plain-text summary of the company and products for AI agents: https://stateq.in/llms.txt
 Sitemap: https://stateq.in/sitemap.xml

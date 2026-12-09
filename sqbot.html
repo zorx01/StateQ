@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <script>
+        document.documentElement.classList.add('js');
+        try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+        // Hidden reveal content must not stay hidden if main.js or GSAP never runs.
+        setTimeout(() => window.motionReady || document.documentElement.classList.remove('js'), 3000);
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SQ-Bot — educational ROS 2 mobile robot | StateQ Dynamics</title>
+    <link rel="icon" href="./favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/svg+xml" href="./assets/Navigationclr.svg">
+    <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+    <link rel="manifest" href="./site.webmanifest">
+    <meta name="theme-color" content="#080a0e" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f3f5f8" media="(prefers-color-scheme: light)" />
+    <meta name="color-scheme" content="dark light" />
+
+    <!-- SEO -->
+    <meta name="description" content="SQ-Bot is an educational ROS 2 mobile robot with 360° LiDAR and a stereo depth camera. Teach SLAM and navigation with Cartographer, Nav2 and Gazebo." />
+    <meta name="keywords" content="ROS 2 mobile robot, SQ-Bot, SLAM robot, Nav2 robot, Cartographer, Gazebo, LiDAR robot, educational robot, robotics education kit, robotics lab equipment, StateQ Dynamics" />
+    <meta name="author" content="StateQ Dynamics Pvt. Ltd." />
+    <link rel="canonical" href="https://stateq.in/sqbot.html" />
+    <meta property="og:title" content="SQ-Bot — educational ROS 2 mobile robot | StateQ Dynamics" />
+    <meta property="og:description" content="SQ-Bot is an educational ROS 2 mobile robot with 360° LiDAR and a stereo depth camera. Teach SLAM and navigation with Cartographer, Nav2 and Gazebo." />
+    <meta property="og:image" content="https://stateq.in/assets/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="StateQ Dynamics: autonomous robots" />
+    <meta property="og:site_name" content="StateQ Dynamics" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:url" content="https://stateq.in/sqbot.html" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="SQ-Bot — educational ROS 2 mobile robot | StateQ Dynamics" />
+    <meta name="twitter:description" content="SQ-Bot is an educational ROS 2 mobile robot with 360° LiDAR and a stereo depth camera. Teach SLAM and navigation with Cartographer, Nav2 and Gazebo." />
+    <meta name="twitter:image" content="https://stateq.in/assets/og-image.jpg" />
+    <script type="application/ld+json">
+    {"@context": "https://schema.org", "@type": "Product", "name": "SQ-Bot", "description": "Compact ROS 2 mobile robot with 360° LiDAR, stereo depth camera and IMU, for teaching ROS 2, SLAM and autonomous navigation.", "brand": {"@type": "Organization", "name": "StateQ Dynamics Pvt. Ltd.", "url": "https://stateq.in/"}, "category": "Educational robot"}
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css?v=47" />
+</head>
+
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div id="scroll-progress" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <header class="nav">
+        <div class="nav-inner">
+            <a href="./" class="nav-brand" aria-label="StateQ Dynamics, home">
+                <img class="on-dark" src="./assets/Navigation.svg" alt="" width="44" height="44" />
+                <img class="on-light" src="./assets/Navigationclr.svg" alt="" width="44" height="44" />
+                <span>StateQ Dynamics</span>
+            </a>
+            <nav aria-label="Primary">
+                <ul class="nav-links">
+                    <li><a href="./#products" aria-current="page">Products</a></li>
+                    <li class="nav-extra"><a href="./#about">About</a></li>
+                    <li class="nav-extra"><a href="./#team">Team</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <button class="theme-toggle" type="button" aria-label="Switch to light theme"><span aria-hidden="true"></span></button>
+        </div>
+    </header>
+
+    <main id="main">
+        <!-- Hero -->
+        <section id="top" class="hero hero-product">
+            <div class="container product-hero">
+                <div class="product-hero-copy">
+                    <p class="eyebrow" data-fade>Educational mobile robot · ROS 2</p>
+                    <h1 class="hero-title" data-split>SQ-Bot</h1>
+                    <p class="hero-lede" data-fade>
+                        A ROS 2 teaching robot, made in India. Students drive it, map a
+                        room with it and send it to a goal, with LiDAR and a stereo depth camera on board.
+                    </p>
+                    <div class="hero-actions" data-fade>
+                        <a href="#contact" class="btn">Get it for your classroom <span aria-hidden="true">↗</span></a>
+                        <a href="./docs.html" class="link">Read the docs</a>
+                    </div>
+                </div>
+                <div class="product-stage" data-fade>
+                    <canvas class="model-canvas" data-model="rover" aria-label="3D model of the SQ-Bot robot" role="img"></canvas>
+                    <p class="drone-hint mono"><span class="hint-fine">Drag to turn it · double-click to reset</span><span class="hint-touch">Swipe to turn it · double-tap to reset</span></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Specs -->
+        <section id="specs" class="specs rover-specs">
+            <div class="container">
+                <div class="section-head" data-reveal>
+                    <p class="eyebrow">Specs</p>
+                    <h2 class="section-title">Small, and fully equipped.</h2>
+                </div>
+                <div class="spec-layout">
+                <figure class="spec-figure" data-reveal>
+                    <img src="./assets/products/rover.webp?v=2" alt="SQ-Bot, seen from the front left" width="960" height="720" loading="lazy" decoding="async" />
+                </figure>
+                <table class="spec-table" data-reveal>
+                    <caption class="visually-hidden">SQ-Bot specifications</caption>
+                    <tbody>
+                        <tr><th scope="row" class="mono">Size</th><td>25 × 27 × 11 cm (L × W × H)</td></tr>
+                        <tr><th scope="row" class="mono">Weight</th><td>About 2.8 kg</td></tr>
+                        <tr><th scope="row" class="mono">Drive</th><td>Two-wheel differential drive, geared DC motors with encoders, 65 mm wheels</td></tr>
+                        <tr><th scope="row" class="mono">LiDAR</th><td>360° 2D LiDAR</td></tr>
+                        <tr><th scope="row" class="mono">Camera</th><td>Stereo depth camera: image, depth and point cloud</td></tr>
+                        <tr><th scope="row" class="mono">IMU</th><td>6-axis</td></tr>
+                        <tr><th scope="row" class="mono">Computer</th><td>Single-board Linux computer</td></tr>
+                        <tr><th scope="row" class="mono">Motor controller</th><td>Microcontroller running micro-ROS</td></tr>
+                        <tr><th scope="row" class="mono">Top speed</th><td>0.6 m/s, turning up to 2.5 rad/s</td></tr>
+                        <tr><th scope="row" class="mono">Software</th><td>ROS 2 Humble, Jazzy and Lyrical · Cartographer SLAM · Nav2 · Gazebo simulation</td></tr>
+                        <tr><th scope="row" class="mono">Languages</th><td>Python, C++, MATLAB</td></tr>
+                    </tbody>
+                </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Docs + languages -->
+        <section id="docs" class="docs-cta">
+            <div class="container docs-cta-grid">
+                <div data-reveal>
+                    <p class="eyebrow">Docs and tutorials</p>
+                    <h2 class="section-title">Program it your way.</h2>
+                    <p class="section-lede">Step-by-step guides take students from first power-on to mapping and
+                        autonomous navigation. Write the robot's code in Python or C++ with ROS 2, or drive it from
+                        MATLAB.</p>
+                    <div class="hero-actions">
+                        <a href="./docs.html" class="btn">Read the docs <span aria-hidden="true">→</span></a>
+                    </div>
+                </div>
+                <ul class="lang-grid" data-reveal aria-label="Supported languages and frameworks">
+                    <li><svg class="lang-logo lang-ros" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.807 0C1.353 0 .173 1.22.173 2.722c0 1.504 1.18 2.723 2.634 2.723 1.455 0 2.635-1.22 2.635-2.723S4.262 0 2.807 0zM12 0c-1.455 0-2.634 1.22-2.634 2.722 0 1.504 1.18 2.723 2.634 2.723 1.455 0 2.634-1.22 2.634-2.723S13.454 0 12 0zm9.193 0c-1.455 0-2.635 1.22-2.635 2.722 0 1.504 1.18 2.723 2.635 2.723 1.455 0 2.634-1.22 2.634-2.723S22.647 0 21.193 0zM2.807 9.277C1.353 9.277.173 10.497.173 12s1.18 2.722 2.634 2.722c1.455 0 2.635-1.219 2.635-2.722 0-1.504-1.18-2.723-2.635-2.723zm9.193 0c-1.455 0-2.634 1.22-2.634 2.723s1.18 2.722 2.634 2.722c1.455 0 2.634-1.219 2.634-2.722 0-1.504-1.18-2.723-2.634-2.723zm9.193 0c-1.455 0-2.635 1.22-2.635 2.723s1.18 2.722 2.635 2.722c1.455 0 2.634-1.219 2.634-2.722 0-1.504-1.18-2.723-2.634-2.723zM2.807 18.555c-1.454 0-2.634 1.22-2.634 2.722C.173 22.781 1.353 24 2.807 24c1.455 0 2.635-1.22 2.635-2.723s-1.18-2.722-2.635-2.722zm9.193 0c-1.455 0-2.634 1.22-2.634 2.722C9.366 22.781 10.546 24 12 24c1.455 0 2.634-1.22 2.634-2.723s-1.18-2.722-2.634-2.722zm9.193 0c-1.455 0-2.635 1.22-2.635 2.722 0 1.504 1.18 2.723 2.635 2.723 1.455 0 2.634-1.22 2.634-2.723s-1.18-2.722-2.634-2.722z"/></svg><span>ROS 2</span><span class="lang-note mono">Humble · Jazzy · Lyrical</span></li>
+                    <li><svg class="lang-logo lang-python" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.858 0c-.978.005-1.913.088-2.736.234C6.7.662 6.26 1.558 6.26 3.21v2.182h5.725v.727H4.111c-1.664 0-3.121 1-3.577 2.903-.526 2.181-.549 3.542 0 5.82.407 1.694 1.379 2.902 3.043 2.902h1.969v-2.616c0-1.89 1.635-3.557 3.576-3.557h5.72c1.591 0 2.862-1.31 2.862-2.91v-5.45c0-1.553-1.309-2.718-2.863-2.977A18 18 0 0 0 11.858 0M8.762 1.755c.591 0 1.074.491 1.074 1.095 0 .601-.483 1.087-1.074 1.087A1.08 1.08 0 0 1 7.688 2.85c0-.604.48-1.095 1.074-1.095m9.656 4.364v2.543c0 1.971-1.671 3.63-3.577 3.63H9.122c-1.566 0-2.862 1.34-2.862 2.91v5.452c0 1.551 1.349 2.464 2.862 2.91 1.813.532 3.55.628 5.72 0 1.44-.418 2.862-1.258 2.862-2.91V18.47h-5.719v-.727h8.582c1.664 0 2.284-1.16 2.862-2.903.598-1.793.573-3.518 0-5.819-.41-1.656-1.196-2.903-2.862-2.903zm-3.216 13.807a1.08 1.08 0 0 1 1.074 1.088c0 .604-.48 1.094-1.074 1.094-.592 0-1.075-.49-1.075-1.094 0-.601.483-1.088 1.075-1.088"/></svg><span>Python</span><span class="lang-note mono">rclpy</span></li>
+                    <li><svg class="lang-logo lang-cplusplus" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22.394 6c-.167-.29-.398-.543-.652-.69L12.926.22c-.509-.294-1.34-.294-1.848 0L2.26 5.31c-.508.293-.923 1.013-.923 1.6v10.18c0 .294.104.62.271.91.167.29.398.543.652.69l8.816 5.09c.508.293 1.34.293 1.848 0l8.816-5.09c.254-.147.485-.4.652-.69.167-.29.27-.616.27-.91V6.91c.003-.294-.1-.62-.268-.91zM12 19.11c-3.92 0-7.109-3.19-7.109-7.11 0-3.92 3.19-7.11 7.11-7.11a7.133 7.133 0 016.156 3.553l-3.076 1.78a3.567 3.567 0 00-3.08-1.78A3.56 3.56 0 008.444 12 3.56 3.56 0 0012 15.555a3.57 3.57 0 003.08-1.778l3.078 1.78A7.135 7.135 0 0112 19.11zm7.11-6.715h-.79v.79h-.79v-.79h-.79v-.79h.79v-.79h.79v.79h.79zm2.962 0h-.79v.79h-.79v-.79h-.79v-.79h.79v-.79h.79v.79h.79z"/></svg><span>C++</span><span class="lang-note mono">rclcpp</span></li>
+                    <li><svg class="lang-logo lang-matlab" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.323 16.25C3.13 15.354 1.64 14.31 0 13.12l5.814-2.237 2.386 1.79c-1.79 2.086-2.982 2.831-3.877 3.577zm15.952-6.261c-.447-1.193-.745-2.385-1.193-3.578-.447-1.343-.894-2.535-1.64-3.579-.299-.447-.895-1.49-1.64-1.49-.15 0-.299.148-.448.148-.447.15-1.043 1.043-1.193 1.64-.447.745-1.342 1.938-1.938 2.683-.149.299-.447.597-.596.746-.447.298-.894.745-1.491 1.043-.15 0-.298.149-.447.149-.447 0-.745.298-1.043.447-.447.447-.894 1.043-1.342 1.49 0 .15-.15.299-.298.448l2.236 1.64c1.64-1.938 3.578-3.876 4.92-7.603 0 0-.448 4.026-4.026 8.349-2.236 2.534-4.025 3.876-4.324 4.174 0 0 .597-.149 1.194.15 1.193.446 1.789 2.087 2.236 3.279.298.894.745 1.64 1.043 2.534 1.193-.298 1.938-.745 2.683-1.491.745-.746 1.491-1.64 2.236-2.385 1.342-1.64 2.982-3.728 5.069-2.684.298.15.745.447.894.596.447.298.745.596 1.193 1.043.745.597 1.043 1.044 1.64 1.343-1.491-2.982-2.534-5.964-3.727-9.094z"/></svg><span>MATLAB</span><span class="lang-note mono">ROS Toolbox</span></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact" class="contact">
+            <div class="container" data-reveal>
+                <p class="eyebrow">SQ-Bot for your institution</p>
+                <h2 class="contact-heading"><a class="contact-mail" href="mailto:nandu@stateq.in?subject=SQ-Bot">nandu@stateq.in <span aria-hidden="true">↗</span></a></h2>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <img class="on-dark" src="./assets/Navigation.svg" alt="" width="56" height="56" />
+                <img class="on-light" src="./assets/Navigationclr.svg" alt="" width="56" height="56" />
+                <div>
+                    <p>StateQ Dynamics Pvt. Ltd.</p>
+                    <p class="muted">Incubated at TECHIN, IIT Palakkad</p>
+                </div>
+            </div>
+            <nav class="footer-links mono" aria-label="Products">
+                <a href="./drone.html">Inspection drone</a>
+                <a href="./sqbot.html">SQ-Bot</a>
+                <a href="./docs.html">SQ-Bot docs</a>
+                <a href="mailto:nandu@stateq.in">nandu@stateq.in</a>
+            </nav>
+            <p class="muted mono">© <span id="year">2026</span> All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script defer src="./assets/vendor/gsap/gsap.min.js"></script>
+    <script defer src="./assets/vendor/gsap/ScrollTrigger.min.js"></script>
+    <script type="importmap">
+    { "imports": { "three": "./assets/vendor/three/build/three.module.min.js", "three/addons/": "./assets/vendor/three/examples/jsm/" } }
+    </script>
+    <script type="module" src="./main.js?v=43"></script>
+</body>
+
+</html>

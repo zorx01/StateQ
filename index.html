@@ -10,7 +10,7 @@
         setTimeout(() => window.motionReady || document.documentElement.classList.remove('js'), 3000);
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>StateQ Dynamics — GPS-denied drones for confined space inspection</title>
+    <title>StateQ Dynamics — Autonomous robots: GPS-denied drones, mobile robots and robotic arms</title>
     <link rel="icon" href="./favicon.ico" sizes="48x48">
     <link rel="icon" type="image/svg+xml" href="./assets/Navigationclr.svg">
     <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
@@ -20,64 +20,51 @@
     <meta name="color-scheme" content="dark light" />
 
     <!-- SEO -->
-    <meta name="description" content="Autonomous GPS-denied drones that fly and map confined spaces in 3D: underground mines, tunnels, tanks and collapsed buildings. Built at IIT Palakkad." />
-    <meta name="keywords" content="GPS-denied drone, drone navigation without GPS, confined space inspection drone, underground mine mapping drone, post-blast inspection, stope mapping, tunnel inspection drone, indoor drone mapping, LiDAR SLAM drone, search and rescue drone, autonomous drone India, StateQ Dynamics, IIT Palakkad" />
+    <meta name="description" content="StateQ Dynamics builds autonomous robots: a GPS-denied inspection drone for mines and tunnels, and educational robots for teaching ROS 2, SLAM and navigation: the SQ-Bot mobile robot and the SQ-Arm robotic arm. Built at IIT Palakkad." />
+    <meta name="keywords" content="robotics company India, autonomous robots, educational robots, robotics education kit, GPS-denied drone, underground mine mapping drone, ROS 2 mobile robot, SQ-Bot, SLAM robot, Nav2 robot, SQ-Arm, robotic arm, StateQ Dynamics, IIT Palakkad" />
     <meta name="author" content="StateQ Dynamics Pvt. Ltd." />
     <link rel="canonical" href="https://stateq.in/" />
-    <meta property="og:title" content="StateQ Dynamics — GPS-denied drones for confined space inspection" />
-    <meta property="og:description" content="Autonomous drones that fly and map in 3D without GPS: underground mines, tunnels, tanks and disaster sites." />
+    <meta property="og:title" content="StateQ Dynamics — Autonomous robots" />
+    <meta property="og:description" content="A GPS-denied inspection drone, and educational robots for teaching ROS 2, SLAM and navigation." />
     <meta property="og:image" content="https://stateq.in/assets/og-image.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="StateQ Dynamics: GPS-denied drone navigation, shown over a 3D LiDAR map of a cave" />
+    <meta property="og:image:alt" content="StateQ Dynamics: autonomous robots" />
     <meta property="og:site_name" content="StateQ Dynamics" />
     <meta property="og:locale" content="en_IN" />
     <meta property="og:url" content="https://stateq.in/" />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="StateQ Dynamics — GPS-denied drones for confined space inspection" />
-    <meta name="twitter:description" content="Autonomous drones that fly and map in 3D without GPS: underground mines, tunnels, tanks and disaster sites." />
+    <meta name="twitter:title" content="StateQ Dynamics — Autonomous robots" />
+    <meta name="twitter:description" content="A GPS-denied inspection drone, and educational robots for teaching ROS 2, SLAM and navigation." />
     <meta name="twitter:image" content="https://stateq.in/assets/og-image.jpg" />
     <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"Organization","name":"StateQ Dynamics Pvt. Ltd.","url":"https://stateq.in/","logo":"https://stateq.in/assets/icon-512.png","email":"nandu@stateq.in","description":"Autonomous GPS-denied drones for confined space inspection and 3D mapping: underground mines, tunnels, industrial tanks and disaster sites.","knowsAbout":["GPS-denied navigation","confined space inspection","underground mine mapping","post-blast inspection","stope mapping","tunnel inspection","LiDAR SLAM","search and rescue drones"],"founder":[{"@type":"Person","name":"Dr. Shaikshavali Chitraganti"},{"@type":"Person","name":"Nandagopan Kalathil"}],"address":{"@type":"PostalAddress","addressLocality":"Palakkad","addressRegion":"Kerala","addressCountry":"IN"}}
+    {"@context":"https://schema.org","@type":"Organization","name":"StateQ Dynamics Pvt. Ltd.","url":"https://stateq.in/","logo":"https://stateq.in/assets/icon-512.png","email":"nandu@stateq.in","description":"Autonomous robots that see, map and move on their own: GPS-denied drones for confined space inspection, and educational robots: the SQ-Bot ROS 2 mobile robot and the SQ-Arm robotic arm.","knowsAbout":["robotics","GPS-denied navigation","confined space inspection","underground mine mapping","LiDAR SLAM","ROS 2","mobile robots","robotic arms","robotics education"],"founder":[{"@type":"Person","name":"Dr. Shaikshavali Chitraganti"},{"@type":"Person","name":"Nandagopan Kalathil"}],"address":{"@type":"PostalAddress","addressLocality":"Palakkad","addressRegion":"Kerala","addressCountry":"IN"}}
     </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="preload" href="./assets/data/cave.points.gz" as="fetch" type="application/gzip" crossorigin>
-    <link rel="preload" href="./assets/data/cave.json" as="fetch" type="application/json" crossorigin>
-    <script type="importmap">
-    { "imports": { "three": "./assets/vendor/three/build/three.module.min.js", "three/addons/": "./assets/vendor/three/examples/jsm/" } }
-    </script>
-    <link rel="modulepreload" href="./assets/vendor/three/build/three.module.min.js">
-    <link rel="stylesheet" href="./style.css?v=32" />
-
+    <link rel="stylesheet" href="./style.css?v=47" />
 </head>
 
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <div id="scroll-progress" aria-hidden="true"></div>
-
-    <!-- Point cloud of a cave flight, rendered by main.js -->
-    <canvas id="scene" aria-hidden="true"></canvas>
-    <div class="scene-shade" aria-hidden="true"></div>
     <div class="grain" aria-hidden="true"></div>
-    <span class="drone-label mono" aria-hidden="true">Drone</span>
 
     <header class="nav">
         <div class="nav-inner">
-            <a href="#top" class="nav-brand" aria-label="StateQ Dynamics, back to top">
+            <a href="./" class="nav-brand" aria-label="StateQ Dynamics, home">
                 <img class="on-dark" src="./assets/Navigation.svg" alt="" width="44" height="44" />
                 <img class="on-light" src="./assets/Navigationclr.svg" alt="" width="44" height="44" />
                 <span>StateQ Dynamics</span>
             </a>
             <nav aria-label="Primary">
                 <ul class="nav-links">
-                    <li><a href="#how">How it works</a></li>
-                    <li><a href="#applications">Uses</a></li>
-                    <li><a href="#about">About</a></li>
-                    <li><a href="#team">Team</a></li>
+                    <li><a href="#products">Products</a></li>
+                    <li class="nav-extra"><a href="#about">About</a></li>
+                    <li class="nav-extra"><a href="#team">Team</a></li>
                     <li><a href="#contact">Contact</a></li>
                 </ul>
             </nav>
@@ -87,107 +74,56 @@
 
     <main id="main">
         <!-- Hero -->
-        <section id="top" class="hero">
+        <section id="top" class="hero hero-home">
             <div class="container hero-inner">
-                <h1 class="hero-title" data-split>Navigation for places GPS can't reach.</h1>
+                <p class="eyebrow" data-fade>StateQ Dynamics · Robotics</p>
+                <h1 class="hero-title" data-split>Robots that work, and robots that teach.</h1>
                 <p class="hero-lede" data-fade>
-                    We build autonomous drones that fly and map without GPS: in underground mines, tunnels,
-                    tanks, and anywhere the satellite signal stops.
+                    We build an autonomous inspection drone for places GPS can't reach, and educational robots
+                    that teach the next generation of roboticists.
                 </p>
                 <div class="hero-actions" data-fade>
-                    <a href="#how" class="btn">See a flight <span aria-hidden="true">↓</span></a>
-                    <a href="#about" class="link">About StateQ</a>
-                </div>
-            </div>
-            <p class="scene-caption mono" data-fade>
-                <span class="dot" aria-hidden="true"></span>
-                Background: a 3D map our drone built while flying in through the entrance
-            </p>
-        </section>
-
-        <!-- Problem -->
-        <section id="problem" class="problem">
-            <div class="container problem-inner" data-reveal>
-                <p class="eyebrow">The problem</p>
-                <h2 class="problem-line">Some places are too dangerous to send a person in first.</h2>
-                <p class="section-lede">After a blast underground, inside a tank or a tunnel, or in a collapsed
-                    building, someone still has to go in and look before anyone else can. It is slow, it is often the
-                    riskiest part of the job, and everything else waits on it.</p>
-            </div>
-        </section>
-
-        <!-- Scroll-driven flight story: main.js flies the drone along its logged path -->
-        <section id="how" class="story" aria-label="How it works, step by step">
-            <div class="story-sticky">
-                <div class="container story-grid">
-                    <p class="scene-mode mono" aria-hidden="true">
-                        <span data-mode="world">Simulated cave</span>
-                        <span data-mode="lidar">What the drone maps</span>
-                    </p>
-                    <div class="story-copy">
-                        <p class="eyebrow">How it works</p>
-                        <ol class="steps">
-                            <li class="step is-active">
-                                <span class="step-num mono">01</span>
-                                <h2>Hold back</h2>
-                                <p>Everyone stays outside the danger zone, like a mine crew after a blast.</p>
-                            </li>
-                            <li class="step">
-                                <span class="step-num mono">02</span>
-                                <h2>The drone flies in</h2>
-                                <p>It launches and flies through the space on its own. No GPS, no pilot.</p>
-                            </li>
-                            <li class="step">
-                                <span class="step-num mono">03</span>
-                                <h2>Maps it in 3D</h2>
-                                <p>It keeps track of where it is while building a live LiDAR map of the space.</p>
-                            </li>
-                            <li class="step">
-                                <span class="step-num mono">04</span>
-                                <h2>Decide from safe ground</h2>
-                                <p>The team reviews the map from outside and decides what is safe, sooner.</p>
-                            </li>
-                        </ol>
-                    </div>
+                    <a href="#products" class="btn">See our robots <span aria-hidden="true">↓</span></a>
+                    <a href="#contact" class="link">Talk to us</a>
                 </div>
             </div>
         </section>
 
-        <!-- The drone: 3D model rendered by main.js -->
-        <section id="drone" class="drone">
-            <div class="container drone-grid">
-                <div class="drone-copy" data-reveal>
-                    <p class="eyebrow">The drone</p>
-                    <h2 class="section-title">Small enough for tight spaces.</h2>
-                    <p class="section-lede">A compact 16-inch airframe, sized for mine headings and stopes, tunnels,
-                        tanks and ducts, carrying everything it needs to fly on its own.</p>
-                    <dl class="attitude mono" aria-label="Model orientation">
-                        <div><dt>Roll</dt><dd data-att="roll">0°</dd></div>
-                        <div><dt>Pitch</dt><dd data-att="pitch">0°</dd></div>
-                        <div><dt>Yaw</dt><dd data-att="yaw">0°</dd></div>
-                    </dl>
-                    <p class="drone-hint mono"><span class="hint-fine">Drag to roll, pitch and turn it · Shift+drag to roll · double-click to level</span><span class="hint-touch">Swipe sideways to turn it · double-tap to level</span></p>
-                </div>
-                <div class="drone-stage">
-                    <canvas id="drone-canvas" aria-label="3D model of the StateQ drone" role="img"></canvas>
-                </div>
-            </div>
-        </section>
-
-        <!-- Applications -->
-        <section id="applications" class="applications">
+        <!-- Products -->
+        <section id="products" class="products">
             <div class="container">
                 <div class="section-head" data-reveal>
-                    <p class="eyebrow">Where it works</p>
-                    <h2 class="section-title">Wherever GPS and people can't safely go.</h2>
+                    <p class="eyebrow">Products</p>
+                    <h2 class="section-title">Robots for the field, and for the classroom.</h2>
                 </div>
-                <ul class="uses">
-                    <li data-reveal><h3 class="use-name">Underground mines</h3><p class="use-desc">Post-blast inspection and stope mapping, without sending a person in first.</p></li>
-                    <li data-reveal><h3 class="use-name">Tunnels and underground civil</h3><p class="use-desc">Map and inspect tunnels under construction or in service.</p></li>
-                    <li data-reveal><h3 class="use-name">Confined industrial spaces</h3><p class="use-desc">Tanks, silos, boilers and other enclosed plant spaces.</p></li>
-                    <li data-reveal><h3 class="use-name">Infrastructure inspection</h3><p class="use-desc">Culverts, shafts and the undersides of bridges, where GPS drops out.</p></li>
-                    <li data-reveal><h3 class="use-name">Search and rescue</h3><p class="use-desc">Look inside collapsed buildings and disaster sites before rescuers go in.</p></li>
-                    <li data-reveal><h3 class="use-name">Defence</h3><p class="use-desc">Reconnaissance indoors and wherever GPS is jammed or denied.</p></li>
+                <ul class="product-grid">
+                    <li data-reveal>
+                        <a class="product-card" href="./drone.html">
+                            <span class="product-media"><img src="./assets/products/drone.webp" alt="The StateQ GPS-denied drone" width="960" height="720" loading="lazy" decoding="async" /></span>
+                            <span class="product-kind mono">Industry · Aerial</span>
+                            <span class="product-name">Inspection drone</span>
+                            <span class="product-desc">Flies into mines, tunnels and tanks with no GPS and no pilot, and brings back a 3D map.</span>
+                            <span class="product-more mono">Explore the drone <span aria-hidden="true">→</span></span>
+                        </a>
+                    </li>
+                    <li data-reveal>
+                        <a class="product-card" href="./sqbot.html">
+                            <span class="product-media"><img src="./assets/products/rover.webp?v=2" alt="The SQ-Bot mobile robot" width="960" height="720" loading="lazy" decoding="async" /></span>
+                            <span class="product-kind mono">Education · Mobile robot</span>
+                            <span class="product-name">SQ-Bot</span>
+                            <span class="product-desc">A ROS 2 teaching robot for SLAM and autonomous navigation, made in India. Students learn on real hardware.</span>
+                            <span class="product-more mono">Explore SQ-Bot <span aria-hidden="true">→</span></span>
+                        </a>
+                    </li>
+                    <li data-reveal>
+                        <div class="product-card is-soon">
+                            <span class="product-media"><img src="./assets/products/arm.webp" alt="SQ-Arm, a desktop teaching arm with a two-finger gripper" width="960" height="720" loading="lazy" decoding="async" /></span>
+                            <span class="product-kind mono">Education · Robotic arm <span class="badge">Coming soon</span></span>
+                            <span class="product-name">SQ-Arm</span>
+                            <span class="product-desc">A desktop teaching arm for kinematics, motion planning and pick-and-place with ROS 2. Want to hear when it's ready?</span>
+                            <a class="product-more mono" href="mailto:nandu@stateq.in?subject=Robotic%20arm">Get updates <span aria-hidden="true">↗</span></a>
+                        </div>
+                    </li>
                 </ul>
             </div>
         </section>
@@ -197,12 +133,13 @@
             <div class="container about-grid">
                 <div data-reveal>
                     <p class="eyebrow">About us</p>
-                    <h2 class="section-title">Drones that find their own way.</h2>
+                    <h2 class="section-title">Autonomy you can put to work, and learn on.</h2>
                 </div>
                 <div class="about-copy" data-reveal>
-                    <p>StateQ Dynamics builds autonomous drones that navigate and map without GPS, starting with
-                        underground mines. They go into dangerous, confined spaces in place of a person, so inspections
-                        are safer and work restarts sooner.</p>
+                    <p>StateQ Dynamics builds robots that work out where they are and where to go on their own. We
+                        started underground, with a drone that flies and maps where GPS can't reach. We now also build
+                        robots for education: hands-on platforms that teach mapping, navigation and manipulation on
+                        real hardware.</p>
                     <p>We are built inside the IIT Palakkad research ecosystem.</p>
                 </div>
             </div>
@@ -288,13 +225,22 @@
                     <p class="muted">Incubated at TECHIN, IIT Palakkad</p>
                 </div>
             </div>
+            <nav class="footer-links mono" aria-label="Products">
+                <a href="./drone.html">Inspection drone</a>
+                <a href="./sqbot.html">SQ-Bot</a>
+                <a href="./docs.html">SQ-Bot docs</a>
+                <a href="mailto:nandu@stateq.in">nandu@stateq.in</a>
+            </nav>
             <p class="muted mono">© <span id="year">2026</span> All rights reserved.</p>
         </div>
     </footer>
 
     <script defer src="./assets/vendor/gsap/gsap.min.js"></script>
     <script defer src="./assets/vendor/gsap/ScrollTrigger.min.js"></script>
-    <script type="module" src="./main.js?v=39"></script>
+    <script type="importmap">
+    { "imports": { "three": "./assets/vendor/three/build/three.module.min.js", "three/addons/": "./assets/vendor/three/examples/jsm/" } }
+    </script>
+    <script type="module" src="./main.js?v=43"></script>
 </body>
 
 </html>

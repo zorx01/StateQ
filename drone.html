@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <script>
+        document.documentElement.classList.add('js');
+        try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+        // Hidden reveal content must not stay hidden if main.js or GSAP never runs.
+        setTimeout(() => window.motionReady || document.documentElement.classList.remove('js'), 3000);
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GPS-denied inspection drone — StateQ Dynamics</title>
+    <link rel="icon" href="./favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/svg+xml" href="./assets/Navigationclr.svg">
+    <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+    <link rel="manifest" href="./site.webmanifest">
+    <meta name="theme-color" content="#080a0e" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f3f5f8" media="(prefers-color-scheme: light)" />
+    <meta name="color-scheme" content="dark light" />
+
+    <!-- SEO -->
+    <meta name="description" content="An autonomous drone that flies into underground mines, tunnels and tanks with no GPS and no pilot, and brings back a 3D LiDAR map. Watch a real flight." />
+    <meta name="keywords" content="GPS-denied drone, drone navigation without GPS, confined space inspection drone, underground mine mapping drone, post-blast inspection, stope mapping, tunnel inspection drone, LiDAR SLAM drone, StateQ Dynamics" />
+    <meta name="author" content="StateQ Dynamics Pvt. Ltd." />
+    <link rel="canonical" href="https://stateq.in/drone.html" />
+    <meta property="og:title" content="GPS-denied inspection drone — StateQ Dynamics" />
+    <meta property="og:description" content="An autonomous drone that flies into underground mines, tunnels and tanks with no GPS and no pilot, and brings back a 3D LiDAR map. Watch a real flight." />
+    <meta property="og:image" content="https://stateq.in/assets/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="StateQ Dynamics: autonomous robots" />
+    <meta property="og:site_name" content="StateQ Dynamics" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:url" content="https://stateq.in/drone.html" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="GPS-denied inspection drone — StateQ Dynamics" />
+    <meta name="twitter:description" content="An autonomous drone that flies into underground mines, tunnels and tanks with no GPS and no pilot, and brings back a 3D LiDAR map. Watch a real flight." />
+    <meta name="twitter:image" content="https://stateq.in/assets/og-image.jpg" />
+    <script type="application/ld+json">
+    {"@context": "https://schema.org", "@type": "Product", "name": "StateQ GPS-denied inspection drone", "description": "Autonomous 16-inch drone that flies and maps confined spaces in 3D without GPS: underground mines, tunnels, tanks.", "brand": {"@type": "Organization", "name": "StateQ Dynamics Pvt. Ltd.", "url": "https://stateq.in/"}, "category": "Inspection drone"}
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css?v=47" />
+</head>
+
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div id="scroll-progress" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <header class="nav">
+        <div class="nav-inner">
+            <a href="./" class="nav-brand" aria-label="StateQ Dynamics, home">
+                <img class="on-dark" src="./assets/Navigation.svg" alt="" width="44" height="44" />
+                <img class="on-light" src="./assets/Navigationclr.svg" alt="" width="44" height="44" />
+                <span>StateQ Dynamics</span>
+            </a>
+            <nav aria-label="Primary">
+                <ul class="nav-links">
+                    <li><a href="./#products" aria-current="page">Products</a></li>
+                    <li class="nav-extra"><a href="./#about">About</a></li>
+                    <li class="nav-extra"><a href="./#team">Team</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <button class="theme-toggle" type="button" aria-label="Switch to light theme"><span aria-hidden="true"></span></button>
+        </div>
+    </header>
+
+    <main id="main">
+        <!-- Hero -->
+        <section id="top" class="hero hero-product">
+            <div class="container product-hero">
+                <div class="product-hero-copy">
+                    <p class="eyebrow" data-fade>Inspection drone · GPS-denied</p>
+                    <h1 class="hero-title" data-split>It goes in first, so people don't have to.</h1>
+                    <p class="hero-lede" data-fade>
+                        An autonomous drone that flies into underground mines, tunnels and tanks with no GPS and no
+                        pilot, and brings back a 3D map of what's inside.
+                    </p>
+                    <div class="hero-actions" data-fade>
+                        <a href="#how" class="btn">Watch a real flight <span aria-hidden="true">↓</span></a>
+                        <a href="#contact" class="link">Book a demo</a>
+                    </div>
+                </div>
+                <div class="product-stage" data-fade>
+                    <canvas class="model-canvas" data-model="drone" aria-label="3D model of the StateQ drone" role="img"></canvas>
+                    <p class="drone-hint mono"><span class="hint-fine">Drag to turn it · double-click to level</span><span class="hint-touch">Swipe to turn it · double-tap to level</span></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Problem -->
+        <section id="problem" class="problem">
+            <div class="container problem-inner" data-reveal>
+                <p class="eyebrow">The problem</p>
+                <h2 class="problem-line">Some places are too dangerous to send a person in first.</h2>
+                <p class="section-lede">After a blast underground, inside a tank or a tunnel, or in a collapsed
+                    building, someone still has to go in and look before anyone else can. It is slow, it is often the
+                    riskiest part of the job, and everything else waits on it.</p>
+            </div>
+        </section>
+
+        <!-- Scroll-driven flight map: mission.js replays a logged flight from above -->
+        <section id="how" class="mission" aria-label="How it works: a real flight, step by step">
+            <div class="mission-sticky">
+                <canvas class="mission-canvas" aria-hidden="true"></canvas>
+                <div class="container mission-grid">
+                    <div class="story-copy">
+                        <p class="eyebrow">How it works · a real flight, seen from above</p>
+                        <ol class="steps">
+                            <li class="step is-active">
+                                <span class="step-num mono">01</span>
+                                <h2>The crew stays outside</h2>
+                                <p>Inside is unknown: no map, no GPS signal, no way to see in. Nobody goes in yet.</p>
+                            </li>
+                            <li class="step">
+                                <span class="step-num mono">02</span>
+                                <h2>The drone flies in on its own</h2>
+                                <p>No pilot and no GPS. It works out where it is from its own LiDAR and motion sensors.</p>
+                            </li>
+                            <li class="step">
+                                <span class="step-num mono">03</span>
+                                <h2>It maps everything it sees</h2>
+                                <p>Every LiDAR point lands on a 3D map, built live as it flies.</p>
+                            </li>
+                            <li class="step">
+                                <span class="step-num mono">04</span>
+                                <h2>The crew sees inside, from outside</h2>
+                                <p>The finished map is in the crew's hands before anyone steps in.</p>
+                            </li>
+                        </ol>
+                        <dl class="mission-hud mono" aria-hidden="true">
+                            <div><dt>Status</dt><dd data-hud="state">Waiting outside</dd></div>
+                            <div><dt>GPS</dt><dd class="hud-off">No signal</dd></div>
+                            <div><dt>Flight time</dt><dd data-hud="time">0:00</dd></div>
+                            <div><dt>Distance</dt><dd data-hud="dist">0 m</dd></div>
+                            <div><dt>Points mapped</dt><dd data-hud="points">0</dd></div>
+                        </dl>
+                    </div>
+                </div>
+                <p class="mission-legend mono" aria-hidden="true">
+                    <span><i class="lg-drone"></i>Drone and its path</span>
+                    <span><i class="lg-scan"></i>What it sees now</span>
+                    <span><i class="lg-map"></i>Map, lighter is higher</span>
+                </p>
+            </div>
+        </section>
+
+        <!-- Key facts -->
+        <section id="specs" class="specs">
+            <div class="container">
+                <div class="section-head" data-reveal>
+                    <p class="eyebrow">The drone</p>
+                    <h2 class="section-title">Small enough for tight spaces.</h2>
+                </div>
+                <ul class="fact-grid">
+                    <li data-reveal><span class="fact-k mono">Airframe</span><span class="fact-v">16-inch</span><span class="fact-d">Sized for mine headings and stopes, tunnels, tanks and ducts.</span></li>
+                    <li data-reveal><span class="fact-k mono">Navigation</span><span class="fact-v">No GPS needed</span><span class="fact-d">LiDAR and inertial sensors track its position underground.</span></li>
+                    <li data-reveal><span class="fact-k mono">Output</span><span class="fact-v">3D LiDAR map</span><span class="fact-d">Built live in flight, ready to review at the entrance.</span></li>
+                    <li data-reveal><span class="fact-k mono">Control</span><span class="fact-v">Fully autonomous</span><span class="fact-d">Flies itself: no pilot and no line of sight needed.</span></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Applications -->
+        <section id="applications" class="applications">
+            <div class="container">
+                <div class="section-head" data-reveal>
+                    <p class="eyebrow">Where it works</p>
+                    <h2 class="section-title">Wherever GPS and people can't safely go.</h2>
+                </div>
+                <ul class="uses">
+                    <li data-reveal><h3 class="use-name">Underground mines</h3><p class="use-desc">Post-blast inspection and stope mapping, without sending a person in first.</p></li>
+                    <li data-reveal><h3 class="use-name">Tunnels and underground civil</h3><p class="use-desc">Map and inspect tunnels under construction or in service.</p></li>
+                    <li data-reveal><h3 class="use-name">Confined industrial spaces</h3><p class="use-desc">Tanks, silos, boilers and other enclosed plant spaces.</p></li>
+                    <li data-reveal><h3 class="use-name">Infrastructure inspection</h3><p class="use-desc">Culverts, shafts and the undersides of bridges, where GPS drops out.</p></li>
+                    <li data-reveal><h3 class="use-name">Search and rescue</h3><p class="use-desc">Look inside collapsed buildings and disaster sites before rescuers go in.</p></li>
+                    <li data-reveal><h3 class="use-name">Defence</h3><p class="use-desc">Reconnaissance indoors and wherever GPS is jammed or denied.</p></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact" class="contact">
+            <div class="container" data-reveal>
+                <p class="eyebrow">See it fly at your site</p>
+                <h2 class="contact-heading"><a class="contact-mail" href="mailto:nandu@stateq.in?subject=Drone%20demo">nandu@stateq.in <span aria-hidden="true">↗</span></a></h2>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <img class="on-dark" src="./assets/Navigation.svg" alt="" width="56" height="56" />
+                <img class="on-light" src="./assets/Navigationclr.svg" alt="" width="56" height="56" />
+                <div>
+                    <p>StateQ Dynamics Pvt. Ltd.</p>
+                    <p class="muted">Incubated at TECHIN, IIT Palakkad</p>
+                </div>
+            </div>
+            <nav class="footer-links mono" aria-label="Products">
+                <a href="./drone.html">Inspection drone</a>
+                <a href="./sqbot.html">SQ-Bot</a>
+                <a href="./docs.html">SQ-Bot docs</a>
+                <a href="mailto:nandu@stateq.in">nandu@stateq.in</a>
+            </nav>
+            <p class="muted mono">© <span id="year">2026</span> All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script defer src="./assets/vendor/gsap/gsap.min.js"></script>
+    <script defer src="./assets/vendor/gsap/ScrollTrigger.min.js"></script>
+    <script type="importmap">
+    { "imports": { "three": "./assets/vendor/three/build/three.module.min.js", "three/addons/": "./assets/vendor/three/examples/jsm/" } }
+    </script>
+    <script type="module" src="./main.js?v=43"></script>
+</body>
+
+</html>

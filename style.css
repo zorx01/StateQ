@@ -181,32 +181,6 @@ p {
   z-index: var(--z-top);
 }
 
-/* -------------------- Scene -------------------- */
-#scene {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100dvh;
-  z-index: var(--z-scene);
-  opacity: 0;
-  transition: opacity 1.2s var(--ease);
-}
-
-#scene.ready {
-  opacity: 1;
-}
-
-/* Darkens the cloud behind reading sections; main.js sets --shade on scroll */
-.scene-shade {
-  position: fixed;
-  inset: 0;
-  z-index: var(--z-scene);
-  pointer-events: none;
-  background:
-    radial-gradient(120% 80% at 70% 40%, transparent 30%, rgb(var(--bg-rgb) / 0.75) 100%),
-    rgb(var(--bg-rgb) / var(--shade, 0));
-}
-
 .grain {
   position: fixed;
   inset: 0;
@@ -297,7 +271,8 @@ main,
 }
 
 .nav-links a:hover,
-.nav-links a[aria-current="true"] {
+.nav-links a[aria-current="true"],
+.nav-links a[aria-current="page"] {
   color: var(--fg);
   background: var(--hover);
 }
@@ -323,7 +298,7 @@ main,
 
 /* Phones: keep the three links that matter most */
 @media (max-width: 720px) {
-  .nav-links li:nth-child(-n+2) {
+  .nav-links .nav-extra {
     display: none;
   }
 }
@@ -405,7 +380,7 @@ main,
   margin-bottom: clamp(40px, 6vw, 72px);
 }
 
-section:not(.hero):not(.story) {
+section:not(.hero):not(.mission) {
   padding: clamp(96px, 14vw, 180px) 0 clamp(104px, 15vw, 196px);
 }
 
@@ -448,6 +423,7 @@ section:not(.hero):not(.story) {
 /* -------------------- Hero -------------------- */
 .hero {
   position: relative;
+  min-height: 100vh;
   min-height: 100dvh;
   display: flex;
   align-items: center;
@@ -493,112 +469,7 @@ section:not(.hero):not(.story) {
   flex-wrap: wrap;
 }
 
-.drone-label {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: var(--z-scene);
-  pointer-events: none;
-  font-size: 0.7rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--drone);
-  opacity: 0;
-  will-change: transform, opacity;
-}
-
-/* Short leader line from the label down to the drone */
-.drone-label::after {
-  content: '';
-  display: block;
-  width: 1px;
-  height: 10px;
-  margin: 3px auto 0;
-  background: currentColor;
-}
-
-.scene-caption {
-  position: absolute;
-  left: var(--gutter);
-  right: var(--gutter);
-  bottom: 28px;
-  font-size: 0.74rem;
-  color: var(--faint);
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-@media (min-width: 1320px) {
-  .scene-caption {
-    left: calc((100vw - var(--container)) / 2 + var(--gutter));
-  }
-}
-
-.dot {
-  width: 6px;
-  height: 6px;
-  flex: none;
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 0 0 rgb(var(--accent-rgb) / 0.6);
-  animation: ping 2.4s var(--ease) infinite;
-}
-
-@keyframes ping {
-  70% {
-    box-shadow: 0 0 0 8px rgb(var(--accent-rgb) / 0);
-  }
-
-  100% {
-    box-shadow: 0 0 0 0 rgb(var(--accent-rgb) / 0);
-  }
-}
-
 /* -------------------- Story -------------------- */
-.story {
-  position: relative;
-  height: 460vh;
-}
-
-.story-sticky {
-  position: sticky;
-  top: 0;
-  height: 100dvh;
-  display: flex;
-  align-items: center;
-  overflow: hidden;
-}
-
-.story-grid {
-  height: 100%;
-  display: grid;
-  grid-template-columns: minmax(0, 27rem) 1fr;
-  align-items: center;
-  position: relative;
-}
-
-.scene-mode {
-  position: absolute;
-  right: var(--gutter);
-  top: 96px;
-  display: grid;
-  font-size: 0.75rem;
-  color: var(--muted);
-}
-
-.scene-mode span {
-  grid-area: 1 / 1;
-  justify-self: end;
-  opacity: 0;
-  transition: opacity 400ms var(--ease);
-  padding: 6px 10px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--panel);
-  backdrop-filter: blur(8px);
-}
-
 .story-copy {
   padding: 28px 30px 32px;
   background: var(--panel);
@@ -646,74 +517,10 @@ section:not(.hero):not(.story) {
 }
 
 @media (max-width: 760px) {
-  .story-grid {
-    grid-template-columns: 1fr;
-    align-items: end;
-    padding-bottom: 48px;
-  }
-
   .story-copy {
     padding: 20px 20px 22px;
   }
 
-}
-
-/* -------------------- Drone -------------------- */
-/* Solid base so the cave cloud doesn't show through behind the model */
-#drone {
-  position: relative;
-  background: var(--bg);
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-}
-
-.drone-grid {
-  display: grid;
-  grid-template-columns: 5fr 7fr;
-  gap: clamp(24px, 4vw, 64px);
-  align-items: center;
-}
-
-.drone-stage {
-  position: relative;
-  aspect-ratio: 1 / 0.8;
-  border-radius: var(--radius-l);
-  background: radial-gradient(70% 60% at 50% 45%, rgb(var(--accent-rgb) / 0.12), transparent 70%);
-}
-
-#drone-canvas {
-  width: 100%;
-  height: 100%;
-  display: block;
-  cursor: grab;
-  touch-action: none;
-  opacity: 0;
-  transition: opacity 800ms var(--ease);
-}
-
-#drone-canvas.ready {
-  opacity: 1;
-}
-
-#drone-canvas:active {
-  cursor: grabbing;
-}
-
-.attitude {
-  margin-top: 28px;
-  display: flex;
-  gap: 28px;
-  font-size: 0.75rem;
-}
-
-.attitude dt {
-  color: var(--faint);
-}
-
-.attitude dd {
-  font-size: 1.25rem;
-  color: var(--fg);
-  min-width: 4.5ch;
 }
 
 /* Touch: a vertical swipe on the model still scrolls the page; turning is horizontal only. */
@@ -722,7 +529,7 @@ section:not(.hero):not(.story) {
 }
 
 @media (pointer: coarse) {
-  #drone-canvas {
+  .model-canvas {
     touch-action: pan-y;
   }
 
@@ -741,67 +548,62 @@ section:not(.hero):not(.story) {
   color: var(--faint);
 }
 
-@media (max-width: 860px) {
-  .drone-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
 /* -------------------- Uses -------------------- */
 .uses {
-  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 1.6vw, 22px);
 }
 
 .uses li {
-  padding: 26px 0;
-  border-bottom: 1px solid var(--line);
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 8px 32px;
-  align-items: baseline;
-  transition: color 250ms var(--ease), padding-left 350ms var(--ease);
+  padding: 24px 24px 26px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  background: var(--panel);
+  transition: border-color 250ms var(--ease), transform 250ms var(--ease);
 }
 
-.uses li:hover {
-  color: var(--accent);
-  padding-left: 12px;
-}
-
-@media (max-width: 720px) {
-  .uses li {
-    grid-template-columns: 1fr;
+@media (hover: hover) {
+  .uses li:hover {
+    border-color: rgb(var(--accent-rgb) / 0.5);
+    transform: translateY(-3px);
   }
 }
 
 .use-name {
-  font-size: clamp(1.4rem, 3vw, 2.2rem);
-  letter-spacing: -0.025em;
-  font-weight: 500;
-  line-height: 1.15;
+  font-size: clamp(1.2rem, 1.7vw, 1.45rem);
+  letter-spacing: -0.02em;
+  font-weight: 560;
+  line-height: 1.2;
 }
 
 .use-desc {
-  margin: 0;
-  color: var(--muted);
-  max-width: 44ch;
-}
-
-.uses li:hover .use-desc {
+  margin: 10px 0 0;
   color: var(--fg-soft);
 }
 
-/* -------------------- Problem -------------------- */
-/* Scrim on the text side: the camera is already moving toward the story here, so the cloud fills the screen. */
-#problem {
-  background: linear-gradient(90deg, rgb(var(--bg-rgb) / 0.94) 0%, rgb(var(--bg-rgb) / 0.86) 48%, rgb(var(--bg-rgb) / 0) 82%);
-}
-
-@media (max-width: 760px) {
-  #problem {
-    background: rgb(var(--bg-rgb) / 0.84);
+@media (max-width: 960px) {
+  .uses {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
+@media (max-width: 560px) {
+  .uses {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* The applications section fits one screen: tighter padding and heading gap. */
+section#applications {
+  padding: clamp(88px, 10vh, 120px) 0 clamp(56px, 8vh, 96px);
+}
+
+#applications .section-head {
+  margin-bottom: clamp(24px, 4vh, 44px);
+}
+
+/* -------------------- Problem -------------------- */
 .problem-line {
   font-size: clamp(2.2rem, 5.6vw, 4.8rem);
   line-height: 1.02;
@@ -1002,4 +804,578 @@ section:not(.hero):not(.story) {
   .dot {
     animation: none;
   }
+}
+
+/* -------------------- Home hero -------------------- */
+/* A faint engineering grid behind the home hero, fading out at the edges. */
+/* A faint engineering grid behind each page's first screen. */
+.hero-home,
+.hero-product {
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.hero-home {
+  min-height: 88vh;
+  min-height: 88dvh;
+}
+
+.hero-home .eyebrow,
+.product-hero .eyebrow {
+  margin-bottom: 20px;
+}
+
+/* -------------------- Product cards -------------------- */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 28px);
+}
+
+.product-grid > li {
+  display: flex;
+}
+
+.product-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 16px 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  background: var(--panel);
+  box-shadow: var(--panel-shadow);
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 250ms var(--ease), transform 250ms var(--ease);
+}
+
+a.product-card:focus-visible {
+  border-color: rgb(var(--accent-rgb) / 0.5);
+}
+
+@media (hover: hover) {
+  a.product-card:hover {
+    border-color: rgb(var(--accent-rgb) / 0.5);
+    transform: translateY(-3px);
+  }
+}
+
+.product-media {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  margin-bottom: 22px;
+  border-radius: var(--radius-s);
+  background: radial-gradient(70% 60% at 50% 50%, rgb(var(--accent-rgb) / 0.14), transparent 75%);
+  overflow: hidden;
+}
+
+.product-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 500ms var(--ease);
+}
+
+a.product-card:hover .product-media img {
+  transform: scale(1.04);
+}
+
+.product-kind {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.74rem;
+  color: var(--accent);
+  padding: 0 8px;
+}
+
+.badge {
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+}
+
+.product-name {
+  margin-top: 10px;
+  padding: 0 8px;
+  font-size: clamp(1.5rem, 2.2vw, 1.9rem);
+  letter-spacing: -0.03em;
+  font-weight: 560;
+}
+
+.product-desc {
+  margin-top: 10px;
+  padding: 0 8px;
+  color: var(--fg-soft);
+  flex: 1;
+}
+
+.product-more {
+  margin-top: 22px;
+  padding: 0 8px;
+  font-size: 0.8rem;
+  color: var(--fg);
+  text-decoration: none;
+}
+
+a.product-more:hover {
+  color: var(--accent);
+}
+
+@media (max-width: 960px) {
+  .product-grid {
+    grid-template-columns: 1fr;
+    max-width: 560px;
+  }
+}
+
+/* -------------------- Product page hero -------------------- */
+.hero-product .hero-title {
+  font-size: clamp(2.6rem, 6.4vw, 5.6rem);
+  max-width: 12ch;
+}
+
+.product-hero {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 6fr 6fr;
+  gap: clamp(24px, 4vw, 56px);
+  align-items: center;
+}
+
+.product-stage {
+  position: relative;
+  aspect-ratio: 1 / 0.85;
+  border-radius: var(--radius-l);
+  background: radial-gradient(70% 60% at 50% 45%, rgb(var(--accent-rgb) / 0.12), transparent 70%);
+}
+
+.product-stage .drone-hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  text-align: center;
+}
+
+.model-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+  touch-action: none;
+  opacity: 0;
+  transition: opacity 800ms var(--ease);
+}
+
+.model-canvas.ready {
+  opacity: 1;
+}
+
+.model-canvas:active {
+  cursor: grabbing;
+}
+
+@media (max-width: 860px) {
+  .product-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-product {
+    padding-top: 104px;
+  }
+}
+
+/* -------------------- Flight map (drone page) -------------------- */
+.mission {
+  position: relative;
+  height: 520vh;
+  border-top: 1px solid var(--line);
+}
+
+/* Fallback when the map can't run: a plain section with every step visible. */
+.mission.no-map {
+  height: auto;
+}
+
+.mission.no-map .mission-sticky {
+  position: static;
+  height: auto;
+  padding: 120px 0;
+}
+
+.mission.no-map .mission-canvas,
+.mission.no-map .mission-legend,
+.mission.no-map .mission-hud {
+  display: none;
+}
+
+.mission.no-map .steps {
+  gap: 24px;
+}
+
+.mission.no-map .step {
+  grid-area: auto;
+  opacity: 1;
+  transform: none;
+}
+
+.mission-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.mission-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.mission-grid {
+  position: relative;
+  width: 100%;
+}
+
+.mission .story-copy {
+  max-width: 27rem;
+}
+
+.mission-hud {
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 20px;
+  font-size: 0.72rem;
+}
+
+.mission-hud dt {
+  color: var(--faint);
+}
+
+.mission-hud dd {
+  margin-top: 2px;
+  font-size: 0.95rem;
+  color: var(--fg);
+  font-variant-numeric: tabular-nums;
+}
+
+.mission-hud .hud-off {
+  color: var(--drone);
+}
+
+.mission-legend {
+  position: absolute;
+  right: var(--gutter);
+  bottom: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px 18px;
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+.mission-legend span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.mission-legend i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.lg-drone { background: var(--drone); }
+.lg-scan { background: var(--accent); }
+.lg-map { background: linear-gradient(90deg, #2b3f5c, #bed2e6); }
+
+@media (max-width: 899px) {
+  .mission-sticky {
+    align-items: flex-end;
+  }
+
+  .mission-grid {
+    padding-bottom: 20px;
+  }
+
+  .mission .story-copy {
+    max-width: none;
+  }
+
+  .mission .step h2 {
+    font-size: 1.45rem;
+    margin-bottom: 6px;
+  }
+
+  .mission .step p {
+    font-size: 0.92rem;
+  }
+
+  .mission-hud {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: 14px;
+    padding-top: 12px;
+    gap: 8px 12px;
+  }
+
+  .mission-hud > div:nth-child(2),
+  .mission-hud > div:nth-child(4) {
+    display: none;
+  }
+
+  .mission-legend {
+    top: 72px;
+    bottom: auto;
+    left: var(--gutter);
+    justify-content: flex-start;
+  }
+}
+
+/* -------------------- Facts / specs -------------------- */
+.fact-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+}
+
+.fact-grid li {
+  padding: 26px 24px 8px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fact-k {
+  font-size: 0.74rem;
+  color: var(--faint);
+}
+
+.fact-v {
+  font-size: clamp(1.4rem, 2.2vw, 1.8rem);
+  letter-spacing: -0.03em;
+  font-weight: 560;
+}
+
+.fact-d {
+  color: var(--fg-soft);
+}
+
+@media (max-width: 860px) {
+  .fact-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .fact-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.spec-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  overflow: hidden;
+  background: var(--panel);
+}
+
+.spec-table th,
+.spec-table td {
+  padding: 10px 18px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+
+.spec-table tr:last-child th,
+.spec-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.spec-table th {
+  width: 34%;
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--faint);
+  padding-top: 12px;
+}
+
+.spec-table td {
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.spec-table tr:nth-child(even) {
+  background: var(--hover);
+}
+
+@media (max-width: 600px) {
+  .spec-table th,
+  .spec-table td {
+    display: block;
+    width: auto;
+    border-bottom: 0;
+  }
+
+  .spec-table th {
+    padding: 14px 16px 2px;
+  }
+
+  .spec-table td {
+    padding: 0 16px 14px;
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* -------------------- Rover: specs beside the robot -------------------- */
+.spec-layout {
+  display: grid;
+  grid-template-columns: 4fr 8fr;
+  gap: clamp(24px, 4vw, 56px);
+  align-items: center;
+}
+
+/* The whole spec sheet fits one screen on desktop: tighter section padding and heading gap. */
+section#specs.rover-specs {
+  padding: clamp(88px, 10vh, 120px) 0 clamp(48px, 6vh, 80px);
+}
+
+#specs.rover-specs .section-head {
+  margin-bottom: clamp(20px, 3vh, 36px);
+}
+
+.spec-figure img {
+  width: 100%;
+  height: auto;
+}
+
+.spec-figure {
+  margin: 0;
+  border-radius: var(--radius-l);
+  background: radial-gradient(70% 60% at 50% 50%, rgb(var(--accent-rgb) / 0.14), transparent 75%);
+}
+
+@media (max-width: 860px) {
+  .spec-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .spec-figure {
+    position: static;
+    max-width: 420px;
+  }
+}
+
+/* -------------------- Rover: docs + languages -------------------- */
+.docs-cta-grid {
+  display: grid;
+  grid-template-columns: 6fr 6fr;
+  gap: clamp(32px, 5vw, 80px);
+  align-items: center;
+}
+
+.lang-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.lang-grid li {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 16px;
+  align-items: center;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  background: var(--panel);
+}
+
+.lang-grid .lang-logo {
+  grid-row: 1 / 3;
+  width: 40px;
+  height: 40px;
+  fill: currentColor;
+}
+
+/* Brand colours (Simple Icons); ROS's navy would vanish on the dark theme, so it follows the text colour. */
+.lang-ros { color: var(--fg); }
+.lang-python { color: #3776ab; }
+.lang-cplusplus { color: #00599c; }
+.lang-matlab { color: #0076a8; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .lang-python { color: #5a9fd4; }
+  :root:not([data-theme="light"]) .lang-cplusplus,
+  :root:not([data-theme="light"]) .lang-matlab { color: #4ea3d9; }
+}
+
+:root[data-theme="dark"] .lang-python { color: #5a9fd4; }
+:root[data-theme="dark"] .lang-cplusplus,
+:root[data-theme="dark"] .lang-matlab { color: #4ea3d9; }
+
+.lang-grid span {
+  font-size: 1.1rem;
+  font-weight: 560;
+}
+
+.lang-grid .lang-note {
+  font-size: 0.72rem;
+  font-weight: 400;
+  color: var(--faint);
+}
+
+@media (max-width: 860px) {
+  .docs-cta-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 420px) {
+  .lang-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* -------------------- Footer links -------------------- */
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  font-size: 0.8rem;
+}
+
+.footer-links a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  color: var(--fg);
 }

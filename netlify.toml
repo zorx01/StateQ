@@ -1,5 +1,11 @@
 # Static site, no real build: copy the site into dist/ (the folder Netlify publishes),
 # leaving out the asset-building scripts in _tools/. (GitHub Pages skips _ folders on its own.)
 [build]
-  command = "mkdir -p dist && find . -maxdepth 1 ! -name . ! -name dist ! -name _tools ! -name .git -exec cp -r -t dist {} +"
+  command = "mkdir -p dist && find . -maxdepth 1 ! -name . ! -name dist ! -name _tools ! -name '.*' ! -name README.md -exec cp -r -t dist {} +"
   publish = "dist"
+
+# Assets are big (3D models, flight log, three.js) and rarely change; changed ones get a new ?v= in the HTML.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
