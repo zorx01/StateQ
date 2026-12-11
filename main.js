@@ -121,7 +121,7 @@ const MODELS = {
       model.traverse((o) => { if (o.isMesh) o.material.side = T.DoubleSide; });
       carbonFibre(T, model, renderer.capabilities.getMaxAnisotropy());
     },
-    yaw: 0.6, view: [0.4, 1.65],
+    yaw: -1.3, view: [0.4, 1.65],
   },
   rover: {
     url: './assets/models/rover.glb?v=2', // ~0.4 MB, built by _tools/qbot_to_glb.py
@@ -320,4 +320,27 @@ document.querySelectorAll('canvas[data-model]').forEach((canvas) => {
     initViewer(canvas).catch((err) => { canvas.closest('.product-stage')?.classList.add('no-3d'); console.warn('[StateQ] 3D model unavailable:', err); });
   }, { rootMargin: '600px 0px' });
   io.observe(canvas);
+});
+
+// Contact form: post to Netlify Forms in place; without JS it posts normally and lands on thanks.html.
+document.querySelectorAll('form.contact-form').forEach((form) => {
+  const status = form.querySelector('.form-status');
+  const button = form.querySelector('button[type="submit"]');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    button.disabled = true;
+    status.classList.remove('is-error');
+    status.textContent = 'Sending…';
+    try {
+      const res = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(form)).toString() });
+      if (!res.ok) throw new Error(res.status);
+      form.reset();
+      status.textContent = "Thanks, we've got your message. We reply within two working days.";
+    } catch {
+      status.classList.add('is-error');
+      status.textContent = "Couldn't send it. Please write to info@stateq.in.";
+    } finally {
+      button.disabled = false;
+    }
+  });
 });

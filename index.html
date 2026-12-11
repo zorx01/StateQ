@@ -39,13 +39,13 @@
     <meta name="twitter:description" content="A GPS-denied inspection drone, and educational robots for teaching ROS 2, SLAM and navigation." />
     <meta name="twitter:image" content="https://stateq.in/assets/og-image.jpg" />
     <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"Organization","name":"StateQ Dynamics Pvt. Ltd.","url":"https://stateq.in/","logo":"https://stateq.in/assets/icon-512.png","email":"nandu@stateq.in","description":"Autonomous robots that see, map and move on their own: GPS-denied drones for confined space inspection, and educational robots: the SQ-Bot ROS 2 mobile robot and the SQ-Arm robotic arm.","knowsAbout":["robotics","GPS-denied navigation","confined space inspection","underground mine mapping","LiDAR SLAM","ROS 2","mobile robots","robotic arms","robotics education"],"founder":[{"@type":"Person","name":"Dr. Shaikshavali Chitraganti"},{"@type":"Person","name":"Nandagopan Kalathil"}],"address":{"@type":"PostalAddress","addressLocality":"Palakkad","addressRegion":"Kerala","addressCountry":"IN"}}
+    {"@context":"https://schema.org","@type":"Organization","name":"StateQ Dynamics Pvt. Ltd.","url":"https://stateq.in/","logo":"https://stateq.in/assets/icon-512.png","email":"info@stateq.in","description":"Autonomous robots that see, map and move on their own: GPS-denied drones for confined space inspection, and educational robots: the SQ-Bot ROS 2 mobile robot and the SQ-Arm robotic arm.","knowsAbout":["robotics","GPS-denied navigation","confined space inspection","underground mine mapping","LiDAR SLAM","ROS 2","mobile robots","robotic arms","robotics education"],"founder":[{"@type":"Person","name":"Dr. Shaikshavali Chitraganti"},{"@type":"Person","name":"Nandagopan Kalathil"}],"address":{"@type":"PostalAddress","addressLocality":"Palakkad","addressRegion":"Kerala","addressCountry":"IN"}}
     </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="./style.css?v=49" />
+    <link rel="stylesheet" href="./style.css?v=59" />
 </head>
 
 <body>
@@ -75,16 +75,21 @@
     <main id="main">
         <!-- Hero -->
         <section id="top" class="hero hero-home">
-            <div class="container hero-inner">
-                <p class="eyebrow" data-fade>StateQ Dynamics · Robotics</p>
-                <h1 class="hero-title" data-split>Robots that work, and robots that teach.</h1>
-                <p class="hero-lede" data-fade>
-                    We build an autonomous inspection drone for places GPS can't reach, and educational robots
-                    that teach the next generation of roboticists.
-                </p>
-                <div class="hero-actions" data-fade>
-                    <a href="#products" class="btn">See our robots <span aria-hidden="true">↓</span></a>
-                    <a href="#contact" class="link">Talk to us</a>
+            <div class="container hero-inner hero-split">
+                <div class="hero-copy">
+                    <p class="eyebrow" data-fade>StateQ Dynamics · Robotics</p>
+                    <h1 class="hero-title" data-split>From mobile bots and robotic arms for education and research to GPS‑denied drones for industry.</h1>
+                </div>
+                <div class="hero-side">
+                <ul class="hero-lineup" data-fade aria-label="Our products">
+                    <li class="lineup-drone"><a href="./drone.html"><img src="./assets/products/drone.webp?v=2" alt="Inspection drone" width="960" height="720" fetchpriority="high" decoding="async" /></a></li>
+                    <li><a href="./sqbot.html"><img src="./assets/products/rover.webp?v=2" alt="SQ-Bot" width="960" height="720" decoding="async" /></a></li>
+                    <li><a href="#products"><img src="./assets/products/arm.webp" alt="SQ-Arm" width="960" height="720" decoding="async" /></a></li>
+                </ul>
+                    <div class="hero-actions" data-fade>
+                        <a href="#products" class="btn">See our products <span aria-hidden="true">↓</span></a>
+                        <a href="#contact" class="link">Talk to us</a>
+                    </div>
                 </div>
             </div>
         </section>
@@ -93,23 +98,30 @@
         <section id="products" class="products">
             <div class="container">
                 <div class="section-head" data-reveal>
-                    <p class="eyebrow">Products</p>
-                    <h2 class="section-title">Robots for the field, and for the classroom.</h2>
+                    <h2 class="section-title">Products</h2>
                 </div>
+                <div class="product-groups">
+                <div class="product-group" aria-labelledby="pg-industry">
+                <h3 class="product-group-title mono" id="pg-industry">Industry</h3>
                 <ul class="product-grid">
                     <li data-reveal>
                         <a class="product-card" href="./drone.html">
-                            <span class="product-media"><img src="./assets/products/drone.webp" alt="The StateQ GPS-denied drone" width="960" height="720" loading="lazy" decoding="async" /></span>
-                            <span class="product-kind mono">Industry · Aerial</span>
+                            <span class="product-media"><img src="./assets/products/drone.webp?v=2" alt="The StateQ GPS-denied drone" width="960" height="720" loading="lazy" decoding="async" /></span>
+                            <span class="product-kind mono">Aerial</span>
                             <span class="product-name">Inspection drone</span>
                             <span class="product-desc">Flies into mines, tunnels and tanks with no GPS and no pilot, and brings back a 3D map.</span>
                             <span class="product-more mono">Explore the drone <span aria-hidden="true">→</span></span>
                         </a>
                     </li>
+                </ul>
+                </div>
+                <div class="product-group" aria-labelledby="pg-education">
+                <h3 class="product-group-title mono" id="pg-education">Education</h3>
+                <ul class="product-grid">
                     <li data-reveal>
                         <a class="product-card" href="./sqbot.html">
                             <span class="product-media"><img src="./assets/products/rover.webp?v=2" alt="The SQ-Bot mobile robot" width="960" height="720" loading="lazy" decoding="async" /></span>
-                            <span class="product-kind mono">Education · Mobile robot</span>
+                            <span class="product-kind mono">Mobile robot</span>
                             <span class="product-name">SQ-Bot</span>
                             <span class="product-desc">A ROS 2 teaching robot for SLAM and autonomous navigation, made in India. Students learn on real hardware.</span>
                             <span class="product-more mono">Explore SQ-Bot <span aria-hidden="true">→</span></span>
@@ -118,13 +130,15 @@
                     <li data-reveal>
                         <div class="product-card is-soon">
                             <span class="product-media"><img src="./assets/products/arm.webp" alt="SQ-Arm, a desktop teaching arm with a two-finger gripper" width="960" height="720" loading="lazy" decoding="async" /></span>
-                            <span class="product-kind mono">Education · Robotic arm <span class="badge">Coming soon</span></span>
+                            <span class="product-kind mono">Robotic arm <span class="badge">Coming soon</span></span>
                             <span class="product-name">SQ-Arm</span>
                             <span class="product-desc">A desktop teaching arm for kinematics, motion planning and pick-and-place with ROS 2. Want to hear when it's ready?</span>
-                            <a class="product-more mono" href="mailto:nandu@stateq.in?subject=Robotic%20arm">Get updates <span aria-hidden="true">↗</span></a>
+                            <a class="product-more mono" href="mailto:info@stateq.in?subject=Robotic%20arm">Get updates <span aria-hidden="true">↗</span></a>
                         </div>
                     </li>
                 </ul>
+                </div>
+                </div>
             </div>
         </section>
 
@@ -208,9 +222,37 @@
         </section>
         <!-- Contact -->
         <section id="contact" class="contact">
-            <div class="container" data-reveal>
-                <p class="eyebrow">Reach out</p>
-                <h2 class="contact-heading"><a class="contact-mail" href="mailto:nandu@stateq.in">nandu@stateq.in <span aria-hidden="true">↗</span></a></h2>
+            <div class="container contact-grid" data-reveal>
+                <div class="contact-intro">
+                    <p class="eyebrow">Reach out</p>
+                    <h2 class="contact-title">Tell us what you need.</h2>
+                    <p class="contact-alt">We reply within two working days. Or write to <a href="mailto:info@stateq.in">info@stateq.in</a>.</p>
+                </div>
+                <form class="contact-form" name="contact" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="website">
+                    <input type="hidden" name="form-name" value="contact" />
+                    <input type="hidden" name="page" value="index.html" />
+                    <p class="hp" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off" /></label></p>
+                    <div class="field-row">
+                        <label class="field"><span>Name</span><input name="name" autocomplete="name" required /></label>
+                        <label class="field"><span>Email</span><input type="email" name="email" autocomplete="email" required /></label>
+                    </div>
+                    <div class="field-row">
+                        <label class="field"><span>Organisation <em>(optional)</em></span><input name="organisation" autocomplete="organization" /></label>
+                        <label class="field"><span>Interested in</span>
+                            <select name="interest">
+                                <option>Inspection drone</option>
+                                <option>SQ-Bot</option>
+                                <option>SQ-Arm</option>
+                                <option selected>Something else</option>
+                            </select>
+                        </label>
+                    </div>
+                    <label class="field"><span>Message</span><textarea name="message" rows="5" required></textarea></label>
+                    <div class="form-foot">
+                        <button type="submit" class="btn">Send message <span aria-hidden="true">→</span></button>
+                        <p class="form-status" role="status" aria-live="polite"></p>
+                    </div>
+                </form>
             </div>
         </section>
     </main>
@@ -229,7 +271,7 @@
                 <a href="./drone.html">Inspection drone</a>
                 <a href="./sqbot.html">SQ-Bot</a>
                 <a href="./docs.html">SQ-Bot docs</a>
-                <a href="mailto:nandu@stateq.in">nandu@stateq.in</a>
+                <a href="mailto:info@stateq.in">info@stateq.in</a>
             </nav>
             <p class="muted mono">© <span id="year">2026</span> All rights reserved.</p>
         </div>
@@ -240,7 +282,7 @@
     <script type="importmap">
     { "imports": { "three": "./assets/vendor/three/build/three.module.min.js", "three/addons/": "./assets/vendor/three/examples/jsm/" } }
     </script>
-    <script type="module" src="./main.js?v=44"></script>
+    <script type="module" src="./main.js?v=46"></script>
 </body>
 
 </html>

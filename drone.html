@@ -45,7 +45,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="./style.css?v=49" />
+    <link rel="stylesheet" href="./style.css?v=59" />
 </head>
 
 <body>
@@ -89,7 +89,7 @@
                     </div>
                 </div>
                 <div class="product-stage" data-fade>
-                    <img class="model-poster" src="./assets/products/drone.webp" alt="" width="960" height="720" fetchpriority="high" />
+                    <img class="model-poster" src="./assets/products/drone.webp?v=2" alt="" width="960" height="720" fetchpriority="high" />
                     <canvas class="model-canvas" data-model="drone" aria-label="3D model of the StateQ drone" role="img"></canvas>
                     <p class="drone-hint mono"><span class="hint-fine">Drag to turn it · double-click to level</span><span class="hint-touch">Swipe to turn it · double-tap to level</span></p>
                 </div>
@@ -189,9 +189,37 @@
 
         <!-- Contact -->
         <section id="contact" class="contact">
-            <div class="container" data-reveal>
-                <p class="eyebrow">See it fly at your site</p>
-                <h2 class="contact-heading"><a class="contact-mail" href="mailto:nandu@stateq.in?subject=Drone%20demo">nandu@stateq.in <span aria-hidden="true">↗</span></a></h2>
+            <div class="container contact-grid" data-reveal>
+                <div class="contact-intro">
+                    <p class="eyebrow">See it fly at your site</p>
+                    <h2 class="contact-title">Tell us what you need.</h2>
+                    <p class="contact-alt">We reply within two working days. Or write to <a href="mailto:info@stateq.in">info@stateq.in</a>.</p>
+                </div>
+                <form class="contact-form" name="contact" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="website">
+                    <input type="hidden" name="form-name" value="contact" />
+                    <input type="hidden" name="page" value="drone.html" />
+                    <p class="hp" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off" /></label></p>
+                    <div class="field-row">
+                        <label class="field"><span>Name</span><input name="name" autocomplete="name" required /></label>
+                        <label class="field"><span>Email</span><input type="email" name="email" autocomplete="email" required /></label>
+                    </div>
+                    <div class="field-row">
+                        <label class="field"><span>Organisation <em>(optional)</em></span><input name="organisation" autocomplete="organization" /></label>
+                        <label class="field"><span>Interested in</span>
+                            <select name="interest">
+                                <option selected>Inspection drone</option>
+                                <option>SQ-Bot</option>
+                                <option>SQ-Arm</option>
+                                <option>Something else</option>
+                            </select>
+                        </label>
+                    </div>
+                    <label class="field"><span>Message</span><textarea name="message" rows="5" required></textarea></label>
+                    <div class="form-foot">
+                        <button type="submit" class="btn">Send message <span aria-hidden="true">→</span></button>
+                        <p class="form-status" role="status" aria-live="polite"></p>
+                    </div>
+                </form>
             </div>
         </section>
     </main>
@@ -210,7 +238,7 @@
                 <a href="./drone.html">Inspection drone</a>
                 <a href="./sqbot.html">SQ-Bot</a>
                 <a href="./docs.html">SQ-Bot docs</a>
-                <a href="mailto:nandu@stateq.in">nandu@stateq.in</a>
+                <a href="mailto:info@stateq.in">info@stateq.in</a>
             </nav>
             <p class="muted mono">© <span id="year">2026</span> All rights reserved.</p>
         </div>
@@ -221,7 +249,7 @@
     <script type="importmap">
     { "imports": { "three": "./assets/vendor/three/build/three.module.min.js", "three/addons/": "./assets/vendor/three/examples/jsm/" } }
     </script>
-    <script type="module" src="./main.js?v=44"></script>
+    <script type="module" src="./main.js?v=46"></script>
 </body>
 
 </html>

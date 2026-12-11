@@ -1,14 +1,15 @@
 # StateQ Dynamics
 
-> StateQ Dynamics Pvt. Ltd. builds autonomous robots that see, map and move on their own: an inspection drone that flies and maps without GPS for industry, and robots for teaching robotics in schools, colleges and universities. Incubated at TECHIN, IIT Palakkad, Kerala, India. Contact: nandu@stateq.in
+> StateQ Dynamics Pvt. Ltd. builds autonomous robots that see, map and move on their own: an inspection drone that flies and maps without GPS for industry, and robots for teaching robotics in schools, colleges and universities. Incubated at TECHIN, IIT Palakkad, Kerala, India. Contact: info@stateq.in
 
 ## Products
 
 - [Inspection drone](https://stateq.in/drone.html): Autonomous 16-inch drone that flies into underground mines, tunnels, tanks and other confined spaces with no GPS and no pilot. It tracks its own position with LiDAR and inertial sensors and builds a 3D LiDAR map during the flight, which the crew reviews from outside before anyone goes in. Uses: post-blast inspection and stope mapping in mines, tunnel inspection, confined industrial spaces, infrastructure inspection, search and rescue, defence. Sold on request; contact for a demo.
 - [SQ-Bot](https://stateq.in/sqbot.html): Educational ROS 2 mobile robot for teaching ROS 2, mapping (SLAM) and autonomous navigation on real hardware. Size 25 × 27 × 11 cm, about 2.8 kg, two-wheel differential drive, 360° 2D LiDAR, stereo depth camera, 6-axis IMU, single-board Linux computer, microcontroller running micro-ROS, top speed 0.6 m/s. Runs ROS 2 Humble, Jazzy and Lyrical with Cartographer SLAM, Nav2 and Gazebo simulation. Program it in Python (rclpy), C++ (rclcpp) or MATLAB (ROS Toolbox).
-- SQ-Arm robotic arm (coming soon): Desktop teaching arm for kinematics, motion planning and pick-and-place with ROS 2. Email nandu@stateq.in for updates.
+- [SQ-Bot docs](https://stateq.in/docs.html): Manual: PC and robot computer setup, bringup, teleoperation, Cartographer SLAM, Nav2 navigation, Gazebo simulation, Python/C++/MATLAB examples. ROS 2 Humble, Jazzy, Lyrical (LTS releases).
+- SQ-Arm robotic arm (coming soon): Desktop teaching arm for kinematics, motion planning and pick-and-place with ROS 2. Email info@stateq.in for updates.
 
 ## Company
 
 - [About and team](https://stateq.in/#about): Founded by Dr. Shaikshavali Chitraganti and Nandagopan Kalathil. Supported by IIT Palakkad Technology IHub Foundation (IPTIF), TECHIN IIT Palakkad and i-GENOVA.
-- Contact: nandu@stateq.in
+- Contact: info@stateq.in

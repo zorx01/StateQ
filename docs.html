@@ -1,36 +1,672 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="utf-8" />
+    <script>
+        document.documentElement.classList.add('js');
+        try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+        setTimeout(() => window.motionReady || document.documentElement.classList.remove('js'), 3000);
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>SQ-Bot docs — under construction | StateQ Dynamics</title>
-    <meta name="robots" content="noindex" />
-    <link rel="icon" href="/favicon.ico" sizes="48x48">
-    <link rel="icon" type="image/svg+xml" href="/assets/Navigationclr.svg">
+    <title>SQ-Bot docs: setup, bringup, SLAM, navigation and simulation | StateQ Dynamics</title>
+    <link rel="icon" href="./favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/svg+xml" href="./assets/Navigationclr.svg">
+    <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+    <link rel="manifest" href="./site.webmanifest">
+    <meta name="theme-color" content="#080a0e" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f3f5f8" media="(prefers-color-scheme: light)" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="description" content="SQ-Bot manual: PC and robot computer setup, robot bringup, teleoperation, Cartographer SLAM, Nav2 navigation, Gazebo simulation and programming in Python, C++ and MATLAB with ROS 2." />
+    <meta name="author" content="StateQ Dynamics Pvt. Ltd." />
+    <link rel="canonical" href="https://stateq.in/docs.html" />
+    <meta property="og:title" content="SQ-Bot docs | StateQ Dynamics" />
+    <meta property="og:description" content="Set up SQ-Bot, drive it, map a room with SLAM, navigate with Nav2 and simulate it in Gazebo." />
+    <meta property="og:image" content="https://stateq.in/assets/og-image.jpg" />
+    <meta property="og:url" content="https://stateq.in/docs.html" />
+    <meta property="og:type" content="article" />
+    <meta name="twitter:card" content="summary_large_image" />
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
-    <style>
-        :root { --bg: #080a0e; --fg: #e6ebf1; --muted: #8994a3; --accent: #5fb4e0; color-scheme: dark; }
-        @media (prefers-color-scheme: light) { :root { --bg: #f3f5f8; --fg: #0e141b; --muted: #4b5563; --accent: #1a6a96; color-scheme: light; } }
-        * { margin: 0; box-sizing: border-box; }
-        body { min-height: 100dvh; display: grid; place-items: center; padding: 24px 16px; background: var(--bg); color: var(--fg);
-               font-family: 'Geist', system-ui, sans-serif; }
-        main { max-width: 34rem; }
-        .code { font-family: 'Geist Mono', monospace; color: var(--accent); font-size: .8rem; margin-bottom: 16px; }
-        h1 { font-size: clamp(2rem, 6vw, 3.2rem); line-height: 1.05; letter-spacing: -0.04em; font-weight: 560; }
-        p { margin-top: 16px; color: var(--muted); line-height: 1.6; }
-        a { display: inline-block; margin-top: 28px; padding: 12px 20px; border-radius: 999px; background: var(--fg); color: var(--bg);
-            text-decoration: none; font-weight: 550; }
-        a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css?v=59" />
 </head>
+
 <body>
-    <main>
-        <p class="code">SQ-Bot docs</p>
-        <h1>The docs are under construction.</h1>
-        <p>Setup guides and tutorials for SQ-Bot are on their way. Until then, write to <span style="color:var(--fg)">nandu@stateq.in</span> and we'll help you get started.</p>
-        <a href="./sqbot.html">Back to SQ-Bot</a>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div id="scroll-progress" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <header class="nav">
+        <div class="nav-inner">
+            <a href="./" class="nav-brand" aria-label="StateQ Dynamics, home">
+                <img class="on-dark" src="./assets/Navigation.svg" alt="" width="44" height="44" />
+                <img class="on-light" src="./assets/Navigationclr.svg" alt="" width="44" height="44" />
+                <span>StateQ Dynamics</span>
+            </a>
+            <nav aria-label="Primary">
+                <ul class="nav-links">
+                    <li><a href="./#products" aria-current="page">Products</a></li>
+                    <li class="nav-extra"><a href="./#about">About</a></li>
+                    <li class="nav-extra"><a href="./#team">Team</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <button class="theme-toggle" type="button" aria-label="Switch to light theme"><span aria-hidden="true"></span></button>
+        </div>
+    </header>
+
+    <main id="main">
+        <section class="hero-docs">
+            <div class="container">
+                <p class="eyebrow mono"><a href="./sqbot.html">SQ-Bot</a> · Documentation</p>
+                <h1 class="docs-title">SQ-Bot manual</h1>
+                <p class="docs-lede">Everything from unboxing to autonomous navigation: set up your PC and the robot, bring it up, drive it,
+                    map a room, send it to a goal, and do the same in simulation.</p>
+                <div class="distro-pick" role="group" aria-label="ROS 2 distribution">
+                    <span class="mono">ROS 2</span>
+                    <button type="button" data-distro="humble">Humble</button>
+                    <button type="button" data-distro="jazzy" aria-pressed="true">Jazzy</button>
+                    <button type="button" data-distro="lyrical">Lyrical</button>
+                </div>
+                <p class="docs-note">Commands below follow the distribution you pick. Each one has its own branch in the
+                    <code>stateqdynamics/sqbot</code> repository. The repository opens to the public soon; until then,
+                    <a href="mailto:info@stateq.in?subject=SQ-Bot%20source%20access">write to us</a> for access.</p>
+            </div>
+        </section>
+
+        <div class="container docs-layout">
+            <details class="docs-toc">
+                <summary class="mono">Contents</summary>
+                <nav aria-label="Documentation">
+                    <ol>
+                        <li><a href="#overview">Overview</a></li>
+                        <li><a href="#pc-setup">PC setup</a></li>
+                        <li><a href="#sbc-setup">Robot computer (SBC) setup</a></li>
+                        <li><a href="#bringup">Bringup</a></li>
+                        <li><a href="#teleop">Teleoperation</a></li>
+                        <li><a href="#slam">SLAM</a></li>
+                        <li><a href="#navigation">Navigation</a></li>
+                        <li><a href="#simulation">Simulation</a></li>
+                        <li><a href="#camera">Camera</a></li>
+                        <li><a href="#programming">Programming</a></li>
+                        <li><a href="#reference">Topics and frames</a></li>
+                        <li><a href="#firmware">Firmware</a></li>
+                        <li><a href="#calibration">Calibration</a></li>
+                        <li><a href="#troubleshooting">Troubleshooting</a></li>
+                    </ol>
+                </nav>
+            </details>
+
+            <article class="docs-body">
+
+<!-- ============================================================ OVERVIEW -->
+<section id="overview">
+<h2>1. Overview</h2>
+<p>SQ-Bot is a two-wheel differential-drive robot. Three computers work together:</p>
+<ul>
+    <li><strong>Motor controller</strong> (on the robot): runs the wheel speed loops, reads the encoders and the IMU, and handles the safety stops. It runs micro-ROS and talks to the robot computer over USB.</li>
+    <li><strong>Robot computer (SBC)</strong>: runs ROS 2. It turns velocity commands into wheel speeds (ros2_control), fuses wheel odometry with the gyro (EKF), and drives the LiDAR and the camera.</li>
+    <li><strong>Your PC</strong>: runs the heavy and visual work: RViz, SLAM, Nav2, Gazebo and your own programs. It talks to the robot over Wi-Fi.</li>
+</ul>
+<pre><code>Motor controller (micro-ROS)            Robot computer (ROS 2)                       Your PC (ROS 2)
+wheel PI loops, encoders, IMU  &lt;-USB-&gt;  micro_ros_agent                    &lt;-Wi-Fi-&gt; RViz, teleop,
+                                        ros2_control + diff_drive_controller          Cartographer, Nav2,
+                                        EKF (/odom), LiDAR, camera                    your nodes</code></pre>
+
+<h3>Supported versions</h3>
+<p>SQ-Bot supports the long-term support (LTS) releases of ROS 2 only.</p>
+<div class="table-wrap"><table>
+    <thead><tr><th>ROS 2</th><th>Ubuntu</th><th>Simulator</th><th>Branch</th></tr></thead>
+    <tbody>
+        <tr><td>Humble</td><td>22.04</td><td>Gazebo Classic 11</td><td><code>humble</code></td></tr>
+        <tr><td>Jazzy</td><td>24.04</td><td>Gazebo Harmonic</td><td><code>jazzy</code></td></tr>
+        <tr><td>Lyrical</td><td>26.04</td><td>Gazebo Jetty</td><td><code>lyrical</code></td></tr>
+    </tbody>
+</table></div>
+<p>Package, launch, topic and frame names are the same on every distribution: the packages read <code>$ROS_DISTRO</code> and pick the right simulator and dependencies.</p>
+<p class="callout" data-only="humble">The robot computer needs Ubuntu 24.04 or newer, so on Humble the <strong>robot runs Jazzy</strong> and your PC runs Humble. They work together over the network; see <a href="#troubleshooting">Troubleshooting</a> for a harmless warning this prints.</p>
+
+<h3>Packages</h3>
+<div class="table-wrap"><table>
+    <thead><tr><th>Package</th><th>What it does</th></tr></thead>
+    <tbody>
+        <tr><td><code>sqbot</code></td><td>Meta package</td></tr>
+        <tr><td><code>sqbot_description</code></td><td>URDF/xacro, meshes, RViz config, <code>robot_state_publisher</code> launch</td></tr>
+        <tr><td><code>sqbot_bringup</code></td><td>Real robot: micro-ROS agent, ros2_control, EKF, LiDAR, camera; udev rule and systemd service</td></tr>
+        <tr><td><code>sqbot_hardware</code></td><td>ros2_control hardware interface: wheel commands and states to and from the motor controller</td></tr>
+        <tr><td><code>sqbot_lidar</code></td><td>LiDAR driver (<code>/scan</code>)</td></tr>
+        <tr><td><code>sqbot_camera</code></td><td>Stereo camera driver: image, depth, point cloud</td></tr>
+        <tr><td><code>sqbot_teleop</code></td><td>Keyboard teleoperation</td></tr>
+        <tr><td><code>sqbot_cartographer</code></td><td>SLAM with Cartographer</td></tr>
+        <tr><td><code>sqbot_navigation2</code></td><td>Navigation with Nav2</td></tr>
+        <tr><td><code>sqbot_firmware</code></td><td>Motor controller firmware (PlatformIO; colcon ignores it)</td></tr>
+        <tr><td><code>sqbot_gazebo</code></td><td>Simulation worlds and launch files</td></tr>
+    </tbody>
+</table></div>
+</section>
+
+<!-- ============================================================ PC SETUP -->
+<section id="pc-setup">
+<h2>2. PC setup</h2>
+<p>Your PC runs RViz, SLAM, navigation and the simulator. Install <strong>Ubuntu <span class="dU">24.04</span></strong> (desktop, 64-bit) first.</p>
+
+<h3>2.1 Install ROS 2 <span class="dN">Jazzy</span></h3>
+<pre><code>sudo apt update &amp;&amp; sudo apt install -y software-properties-common curl
+sudo add-apt-repository -y universe
+export ROS_APT_SOURCE_VERSION=$(curl -s https://api.github.com/repos/ros-infrastructure/ros-apt-source/releases/latest | grep -F "tag_name" | awk -F\" '{print $4}')
+curl -L -o /tmp/ros2-apt-source.deb "https://github.com/ros-infrastructure/ros-apt-source/releases/download/${ROS_APT_SOURCE_VERSION}/ros2-apt-source_${ROS_APT_SOURCE_VERSION}.$(. /etc/os-release &amp;&amp; echo $VERSION_CODENAME)_all.deb"
+sudo dpkg -i /tmp/ros2-apt-source.deb
+sudo apt update &amp;&amp; sudo apt upgrade -y
+sudo apt install -y ros-<span class="d">jazzy</span>-desktop ros-dev-tools
+sudo rosdep init; rosdep update</code></pre>
+
+<h3>2.2 Build the SQ-Bot workspace</h3>
+<pre><code>mkdir -p ~/sqbot_ws
+git clone -b <span class="d">jazzy</span> https://github.com/stateqdynamics/sqbot.git ~/sqbot_ws/src
+cd ~/sqbot_ws
+source /opt/ros/<span class="d">jazzy</span>/setup.bash
+rosdep install --from-paths src --ignore-src -y
+colcon build --symlink-install</code></pre>
+<p><code>rosdep</code> installs everything else the packages need, including Cartographer, Nav2 and <span class="dGz">Gazebo Harmonic</span>.</p>
+
+<h3>2.3 Environment</h3>
+<p>The robot uses ROS domain <strong>3</strong>. Your PC must use the same domain to see it.</p>
+<pre><code>echo 'source /opt/ros/<span class="d">jazzy</span>/setup.bash' &gt;&gt; ~/.bashrc
+echo 'source ~/sqbot_ws/install/setup.bash' &gt;&gt; ~/.bashrc
+echo 'export ROS_DOMAIN_ID=3' &gt;&gt; ~/.bashrc
+source ~/.bashrc</code></pre>
+<p class="callout">ROS 2 finds other computers by multicast. Use a Wi-Fi router or hotspot that passes multicast traffic; many campus and guest networks block it, and then the PC can't see the robot's topics.</p>
+</section>
+
+<!-- ============================================================ SBC SETUP -->
+<section id="sbc-setup">
+<h2>3. Robot computer (SBC) setup</h2>
+<p>SQ-Bot ships with the robot computer set up. Follow these steps only to reinstall it from scratch or move to another distribution. The robot computer runs <strong>Ubuntu <span class="dSU">24.04</span> Server</strong> with <strong>ROS 2 <span class="dSN">Jazzy</span></strong>.</p>
+
+<h3>3.1 Install Ubuntu Server</h3>
+<div class="shots"><figure class="shot"><img src="./assets/docs/imager-device.webp" alt="Raspberry Pi Imager: device list" width="1000" height="660" loading="lazy" decoding="async" /><figcaption>Pick the board.</figcaption></figure>
+<figure class="shot"><img src="./assets/docs/imager-os.webp" alt="Raspberry Pi Imager: Ubuntu Server 24.04 LTS selected" width="1000" height="660" loading="lazy" decoding="async" /><figcaption>Pick Ubuntu Server under Other general-purpose OS → Ubuntu.</figcaption></figure>
+</div>
+<ol>
+    <li>Write <strong>Ubuntu Server <span class="dSU">24.04</span> LTS (64-bit, arm64)</strong> for the SBC to a microSD card (16 GB or more) with <a href="https://www.raspberrypi.com/software/">Raspberry Pi Imager</a>: choose your board, then <em>Other general-purpose OS → Ubuntu → Ubuntu Server <span class="dSU">24.04</span> LTS (64-bit)</em>, then the card.</li>
+    <li>In the imager's settings, set the hostname to <code>sqbot</code>, create your user, enter your Wi-Fi network and enable SSH. Or edit <code>network-config</code> on the card's boot partition before the first boot.</li>
+    <li>Put the card in the robot, power it on and wait two minutes. Then from your PC:</li>
+</ol>
+<pre><code>ssh &lt;user&gt;@sqbot.local        # or ssh &lt;user&gt;@&lt;robot's IP address&gt;</code></pre>
+<p>If <code>sqbot.local</code> doesn't resolve, find the robot's address in your router, then install mDNS on the robot: <code>sudo apt install -y avahi-daemon</code>.</p>
+
+<h3>3.2 Install ROS 2 <span class="dSN">Jazzy</span> (base)</h3>
+<pre><code>sudo apt update &amp;&amp; sudo apt install -y software-properties-common curl
+sudo add-apt-repository -y universe
+export ROS_APT_SOURCE_VERSION=$(curl -s https://api.github.com/repos/ros-infrastructure/ros-apt-source/releases/latest | grep -F "tag_name" | awk -F\" '{print $4}')
+curl -L -o /tmp/ros2-apt-source.deb "https://github.com/ros-infrastructure/ros-apt-source/releases/download/${ROS_APT_SOURCE_VERSION}/ros2-apt-source_${ROS_APT_SOURCE_VERSION}.$(. /etc/os-release &amp;&amp; echo $VERSION_CODENAME)_all.deb"
+sudo dpkg -i /tmp/ros2-apt-source.deb
+sudo apt update &amp;&amp; sudo apt upgrade -y
+sudo apt install -y ros-<span class="dS">jazzy</span>-ros-base ros-dev-tools
+sudo rosdep init; rosdep update</code></pre>
+
+<h3>3.3 Serial ports and permissions</h3>
+<p>The LiDAR is wired to the SBC's 40-pin header UART. Enable it, add your user to the serial and video groups, and reboot:</p>
+<pre><code>echo 'dtparam=uart0=on' | sudo tee -a /boot/firmware/config.txt
+sudo usermod -aG dialout,video $USER
+sudo reboot</code></pre>
+<p>After the reboot the LiDAR is <code>/dev/ttyAMA0</code>. LiDAR wiring, if you ever rewire it: 5 V → pin 2, GND → pin 6, LiDAR TX → pin 10 (RXD), LiDAR RX → pin 8 (TXD).</p>
+
+<h3>3.4 Build the workspace</h3>
+<pre><code>mkdir -p ~/sqbot_ws
+git clone -b <span class="dS">jazzy</span> https://github.com/stateqdynamics/sqbot.git ~/sqbot_ws/src
+cd ~/sqbot_ws
+source /opt/ros/<span class="dS">jazzy</span>/setup.bash
+rosdep install --from-paths src --ignore-src -y
+colcon build --symlink-install
+echo 'source /opt/ros/<span class="dS">jazzy</span>/setup.bash' &gt;&gt; ~/.bashrc
+echo 'source ~/sqbot_ws/install/setup.bash' &gt;&gt; ~/.bashrc
+echo 'export ROS_DOMAIN_ID=3' &gt;&gt; ~/.bashrc</code></pre>
+
+<h3>3.5 micro-ROS agent</h3>
+<p>The agent bridges the motor controller's micro-ROS node to ROS 2. It builds from source into <code>~/uros_ws</code> (about 5 minutes):</p>
+<pre><code>bash ~/sqbot_ws/src/sqbot/sqbot_bringup/script/build_agent.sh
+echo 'source ~/uros_ws/install/local_setup.bash' &gt;&gt; ~/.bashrc</code></pre>
+
+<h3>3.6 Motor controller firmware</h3>
+<p>The firmware must match the robot computer's distribution. Flash it with the robot's USB cable connected to the SBC (first build about 15 minutes):</p>
+<pre><code>cd ~/sqbot_ws/src/sqbot/sqbot_firmware
+SQBOT_ROS_DISTRO=<span class="dS">jazzy</span> bash scripts/build_firmware.sh upload</code></pre>
+<p>See <a href="#firmware">Firmware</a> for details and recovery.</p>
+
+<h3>3.7 Start at boot</h3>
+<p>This installs a udev rule (the motor controller appears as <code>/dev/sqbot_base</code>) and the <code>sqbot</code> systemd service, which starts the robot at every boot:</p>
+<pre><code>source ~/.bashrc
+bash ~/sqbot_ws/src/sqbot/sqbot_bringup/script/install_robot.sh
+sudo systemctl start sqbot</code></pre>
+<p>The SBC has no real-time clock battery, so the service waits up to 60 seconds for network time before starting.</p>
+</section>
+
+<!-- ============================================================ BRINGUP -->
+<section id="bringup">
+<h2>4. Bringup</h2>
+<ol>
+    <li>Put the robot on the floor and switch it on. <strong>Keep it still for 3 seconds</strong> while the gyro calibrates.</li>
+    <li>The <code>sqbot</code> service starts the robot on its own: micro-ROS agent, ros2_control, EKF, LiDAR and <code>robot_state_publisher</code>.</li>
+    <li>On your PC, check that the robot is there:</li>
+</ol>
+<pre><code>ros2 topic list            # /scan, /odom, /imu, /joint_states, /cmd_vel, ...
+ros2 topic hz /scan        # about 6 Hz
+ros2 topic hz /odom        # about 20 Hz</code></pre>
+<p>Then open RViz with the robot model, LiDAR scan and TF:</p>
+<pre><code>ros2 launch sqbot_bringup rviz2.launch.py</code></pre>
+
+<h3>Managing the service (on the robot)</h3>
+<pre><code>sudo systemctl status sqbot      # is it running?
+journalctl -u sqbot -f           # live log
+sudo systemctl restart sqbot
+sudo systemctl stop sqbot        # stop, e.g. before flashing firmware</code></pre>
+<p>To run the bringup by hand instead, stop the service and launch it yourself. Arguments: <code>use_camera</code> (default <code>false</code>), <code>usb_port</code> (default <code>/dev/sqbot_base</code>), <code>lidar_port</code> (default <code>/dev/ttyAMA0</code>).</p>
+<pre><code>ros2 launch sqbot_bringup robot.launch.py use_camera:=true</code></pre>
+</section>
+
+<!-- ============================================================ TELEOP -->
+<section id="teleop">
+<h2>5. Teleoperation</h2>
+<pre><code>ros2 run sqbot_teleop teleop_keyboard</code></pre>
+<div class="table-wrap"><table>
+    <thead><tr><th>Key</th><th>Action</th></tr></thead>
+    <tbody>
+        <tr><td><kbd>w</kbd> / <kbd>x</kbd></td><td>Forward speed up / down by 0.02 m/s (up to 0.30 m/s). The speed stays until you change it.</td></tr>
+        <tr><td><kbd>a</kbd> / <kbd>d</kbd></td><td>Hold to turn left / right; release to stop turning</td></tr>
+        <tr><td><kbd>q</kbd> / <kbd>e</kbd></td><td>Turn rate down / up by 0.1 rad/s (0.4 to 1.5 rad/s)</td></tr>
+        <tr><td><kbd>s</kbd> or <kbd>space</kbd></td><td>Stop</td></tr>
+        <tr><td><kbd>Ctrl</kbd>+<kbd>C</kbd></td><td>Quit</td></tr>
+    </tbody>
+</table></div>
+<p>Any program that publishes <code>geometry_msgs/Twist</code> on <code>/cmd_vel</code> drives the robot the same way. The robot stops 0.5 s after the last command.</p>
+</section>
+
+<!-- ============================================================ SLAM -->
+<section id="slam">
+<h2>6. SLAM</h2>
+<p>SLAM (simultaneous localization and mapping) builds a map of a room while working out where the robot is in it. SQ-Bot uses Cartographer with the 2D LiDAR. Run these on your PC, with the robot brought up:</p>
+<pre><code>ros2 launch sqbot_cartographer cartographer.launch.py</code></pre>
+<div class="shots"><figure class="shot"><img src="./assets/docs/slam-start.webp" alt="RViz with a partial Cartographer map" width="620" height="620" loading="lazy" decoding="async" /><figcaption>Just started: only what the LiDAR sees from the start point.</figcaption></figure>
+<figure class="shot"><img src="./assets/docs/slam-map.webp" alt="RViz with the finished map of the room" width="620" height="620" loading="lazy" decoding="async" /><figcaption>After driving around: the whole room, ready to save.</figcaption></figure>
+</div>
+<p>In a second terminal, drive the robot around the room with <code>teleop_keyboard</code>. Drive slowly and go back past places you've already mapped, so the map closes on itself. A robot standing still only adds a scan every 5 seconds.</p>
+<p>When the map looks complete, save it:</p>
+<pre><code>ros2 run nav2_map_server map_saver_cli -f ~/map</code></pre>
+<p>This writes <code>~/map.pgm</code> (the image) and <code>~/map.yaml</code> (its scale and origin). Then stop Cartographer with <kbd>Ctrl</kbd>+<kbd>C</kbd>.</p>
+<p>Launch arguments: <code>use_sim_time</code> (<code>false</code>), <code>use_rviz</code> (<code>true</code>), <code>resolution</code> in metres per cell (<code>0.05</code>), <code>publish_period_sec</code> (<code>1.0</code>).</p>
+</section>
+
+<!-- ============================================================ NAVIGATION -->
+<section id="navigation">
+<h2>7. Navigation</h2>
+<p>Nav2 drives the robot to a goal on a saved map, planning around walls and avoiding new obstacles it sees on the way. <strong>Stop Cartographer first</strong>: if both run, they both publish the robot's position on the map.</p>
+<pre><code>ros2 launch sqbot_navigation2 navigation2.launch.py map:=$HOME/map.yaml</code></pre>
+<ol>
+    <li><strong>Set the start pose.</strong> In RViz, click <em>2D Pose Estimate</em>, then click and drag on the map where the robot really is and the way it faces. The LiDAR scan should line up with the walls. Driving a little with teleop helps it settle.</li>
+    <li><strong>Send a goal.</strong> Click <em>Nav2 Goal</em>, then click and drag where it should go and the way it should face at the end.</li>
+</ol>
+<p>To start from a known pose without clicking, pass it in: <code>initial_pose_x:=0.0 initial_pose_y:=0.0 initial_pose_yaw:=0.0</code> (metres and radians, map frame).</p>
+<p>Robot-specific Nav2 settings (footprint, speed limits, controller) are in <code>sqbot_navigation2/param/sqbot.yaml</code>. The launch file lays them over the Nav2 defaults of your distribution, so one file works everywhere. Use <code>params_file:=</code> to try your own.</p>
+</section>
+
+<!-- ============================================================ SIMULATION -->
+<section id="simulation">
+<h2>8. Simulation</h2>
+<p>The simulated SQ-Bot has the same topics, frames and launch files as the real one, so everything above works in <span class="dGz">Gazebo Harmonic</span> too. Everything runs on your PC; you don't need the robot.</p>
+<pre><code>ros2 launch sqbot_gazebo sqbot_world.launch.py     # a walled world to map
+ros2 launch sqbot_gazebo empty_world.launch.py     # an empty floor</code></pre>
+<figure class="shot"><img src="./assets/docs/gazebo-world.webp" alt="Gazebo with SQ-Bot in the walled sqbot_world" width="1280" height="720" loading="lazy" decoding="async" /><figcaption><code>sqbot_world</code> in Gazebo Classic (Humble). Jazzy and Lyrical look different but have the same world.</figcaption></figure>
+
+<p>Arguments: <code>gui:=false</code> runs headless; <code>x_pose</code>, <code>y_pose</code> set where the robot appears.</p>
+
+<h3>Drive, map and navigate in simulation</h3>
+<p>Add <code>use_sim_time:=true</code> so every node follows the simulator's clock:</p>
+<pre><code>ros2 run sqbot_teleop teleop_keyboard
+ros2 launch sqbot_cartographer cartographer.launch.py use_sim_time:=true
+ros2 run nav2_map_server map_saver_cli -f ~/map
+# stop Cartographer, then:
+ros2 launch sqbot_navigation2 navigation2.launch.py use_sim_time:=true map:=$HOME/map.yaml</code></pre>
+<p class="callout" data-only="humble">On Humble the simulator is Gazebo Classic 11, which has reached end of life. It still works; for new courses we recommend Jazzy and Gazebo Harmonic.</p>
+</section>
+
+<!-- ============================================================ CAMERA -->
+<section id="camera">
+<h2>9. Camera</h2>
+<p>The stereo depth camera is off by default to save Wi-Fi bandwidth. Start the robot with it:</p>
+<pre><code>sudo systemctl stop sqbot
+ros2 launch sqbot_bringup robot.launch.py use_camera:=true</code></pre>
+<div class="table-wrap"><table>
+    <thead><tr><th>Topic</th><th>What</th><th>Rate</th></tr></thead>
+    <tbody>
+        <tr><td><code>/camera/image_raw</code></td><td>Colour image (left eye)</td><td>15 Hz</td></tr>
+        <tr><td><code>/camera/image_raw/compressed</code></td><td>Same image as JPEG: use this over Wi-Fi</td><td>15 Hz</td></tr>
+        <tr><td><code>/camera/camera_info</code></td><td>Calibration</td><td>15 Hz</td></tr>
+        <tr><td><code>/camera/depth/image_raw</code></td><td>Depth image</td><td>5 Hz</td></tr>
+        <tr><td><code>/camera/points</code></td><td>Point cloud</td><td>5 Hz</td></tr>
+    </tbody>
+</table></div>
+<p>Raw images manage only about 4 Hz over Wi-Fi; the compressed stream runs at the full rate. To view it on your PC:</p>
+<pre><code>sudo apt install -y ros-<span class="d">jazzy</span>-image-transport-plugins
+ros2 run rqt_image_view rqt_image_view      # pick /camera/image_raw/compressed</code></pre>
+</section>
+
+<!-- ============================================================ PROGRAMMING -->
+<section id="programming">
+<h2>10. Programming</h2>
+<p>Each example drives forward slowly and stops when anything comes within 30 cm. They use only <code>/cmd_vel</code> and <code>/scan</code>, so they run unchanged on the real robot and in simulation. Lift the robot or give it space before you run them.</p>
+
+<h3>10.1 Python (rclpy)</h3>
+<pre><code>cd ~/sqbot_ws/src
+ros2 pkg create --build-type ament_python --dependencies rclpy geometry_msgs sensor_msgs --node-name stop_near_obstacle my_sqbot_py</code></pre>
+<p>Replace <code>my_sqbot_py/my_sqbot_py/stop_near_obstacle.py</code> with:</p>
+<pre><code>import math
+
+import rclpy
+from rclpy.node import Node
+from rclpy.qos import qos_profile_sensor_data
+from geometry_msgs.msg import Twist
+from sensor_msgs.msg import LaserScan
+
+
+class StopNearObstacle(Node):
+    def __init__(self):
+        super().__init__('stop_near_obstacle')
+        self.nearest = 0.0  # stay still until the first scan arrives
+        self.cmd = self.create_publisher(Twist, 'cmd_vel', 10)
+        self.create_subscription(LaserScan, 'scan', self.on_scan, qos_profile_sensor_data)
+        self.create_timer(0.1, self.drive)
+
+    def on_scan(self, scan):
+        valid = [r for r in scan.ranges if math.isfinite(r) and r &gt; scan.range_min]
+        self.nearest = min(valid, default=scan.range_max)
+
+    def drive(self):
+        cmd = Twist()
+        cmd.linear.x = 0.1 if self.nearest &gt; 0.3 else 0.0
+        self.cmd.publish(cmd)
+
+
+def main():
+    rclpy.init()
+    node = StopNearObstacle()
+    try:
+        rclpy.spin(node)
+    except KeyboardInterrupt:
+        pass
+    node.cmd.publish(Twist())  # stop before exiting
+    node.destroy_node()
+    rclpy.try_shutdown()</code></pre>
+<pre><code>cd ~/sqbot_ws &amp;&amp; colcon build --packages-select my_sqbot_py &amp;&amp; source install/setup.bash
+ros2 run my_sqbot_py stop_near_obstacle</code></pre>
+
+<h3>10.2 C++ (rclcpp)</h3>
+<pre><code>cd ~/sqbot_ws/src
+ros2 pkg create --build-type ament_cmake --dependencies rclcpp geometry_msgs sensor_msgs --node-name stop_near_obstacle my_sqbot_cpp</code></pre>
+<p>Replace <code>my_sqbot_cpp/src/stop_near_obstacle.cpp</code> with:</p>
+<pre><code>#include &lt;algorithm&gt;
+#include &lt;chrono&gt;
+#include &lt;cmath&gt;
+#include &lt;memory&gt;
+
+#include &lt;geometry_msgs/msg/twist.hpp&gt;
+#include &lt;rclcpp/rclcpp.hpp&gt;
+#include &lt;sensor_msgs/msg/laser_scan.hpp&gt;
+
+using namespace std::chrono_literals;
+
+class StopNearObstacle : public rclcpp::Node
+{
+public:
+  StopNearObstacle() : Node("stop_near_obstacle")
+  {
+    cmd_ = create_publisher&lt;geometry_msgs::msg::Twist&gt;("cmd_vel", 10);
+    scan_ = create_subscription&lt;sensor_msgs::msg::LaserScan&gt;(
+      "scan", rclcpp::SensorDataQoS(),
+      [this](const sensor_msgs::msg::LaserScan &amp; scan) {
+        nearest_ = scan.range_max;
+        for (float r : scan.ranges) {
+          if (std::isfinite(r) &amp;&amp; r &gt; scan.range_min) nearest_ = std::min(nearest_, r);
+        }
+      });
+    timer_ = create_wall_timer(100ms, [this] {
+      geometry_msgs::msg::Twist cmd;
+      cmd.linear.x = nearest_ &gt; 0.3f ? 0.1 : 0.0;
+      cmd_-&gt;publish(cmd);
+    });
+  }
+
+private:
+  float nearest_ = 0.0f;  // stay still until the first scan arrives
+  rclcpp::Publisher&lt;geometry_msgs::msg::Twist&gt;::SharedPtr cmd_;
+  rclcpp::Subscription&lt;sensor_msgs::msg::LaserScan&gt;::SharedPtr scan_;
+  rclcpp::TimerBase::SharedPtr timer_;
+};
+
+int main(int argc, char ** argv)
+{
+  rclcpp::init(argc, argv);
+  rclcpp::spin(std::make_shared&lt;StopNearObstacle&gt;());
+  rclcpp::shutdown();
+}</code></pre>
+<pre><code>cd ~/sqbot_ws &amp;&amp; colcon build --packages-select my_sqbot_cpp &amp;&amp; source install/setup.bash
+ros2 run my_sqbot_cpp stop_near_obstacle</code></pre>
+<p>The C++ node keeps the last command when you quit it; the robot still stops 0.5 s later on its own.</p>
+
+<h3>10.3 MATLAB (ROS Toolbox)</h3>
+<p>MATLAB's ROS Toolbox talks to the robot directly; no ROS install is needed on the MATLAB computer. Use domain 3 and the same network as the robot:</p>
+<pre><code>node = ros2node("/matlab_driver", 3);
+cmdPub  = ros2publisher(node, "/cmd_vel", "geometry_msgs/Twist");
+scanSub = ros2subscriber(node, "/scan", "sensor_msgs/LaserScan", "Reliability", "besteffort");
+cmd = ros2message(cmdPub);
+
+for k = 1:200                                  % about 20 s
+    scan = receive(scanSub, 2);
+    r = scan.ranges(isfinite(scan.ranges) &amp; scan.ranges &gt; scan.range_min);
+    if isempty(r) || min(r) &lt; 0.3
+        cmd.linear.x = 0;
+    else
+        cmd.linear.x = 0.1;
+    end
+    send(cmdPub, cmd);
+    pause(0.1);
+end
+
+cmd.linear.x = 0; send(cmdPub, cmd);           % stop
+clear node</code></pre>
+</section>
+
+<!-- ============================================================ REFERENCE -->
+<section id="reference">
+<h2>11. Topics and frames</h2>
+<div class="table-wrap"><table>
+    <thead><tr><th>Topic</th><th>Type</th><th>Notes</th></tr></thead>
+    <tbody>
+        <tr><td><code>/cmd_vel</code></td><td><code>geometry_msgs/Twist</code></td><td>Input. Stops 0.5 s after the last message. Limits 0.6 m/s and 2.5 rad/s.</td></tr>
+        <tr><td><code>/odom</code></td><td><code>nav_msgs/Odometry</code></td><td>EKF of wheel odometry and gyro, 20 Hz. Also the <code>odom</code> → <code>base_footprint</code> TF.</td></tr>
+        <tr><td><code>/odom_wheels</code></td><td><code>nav_msgs/Odometry</code></td><td>Wheels only, 20 Hz (real robot)</td></tr>
+        <tr><td><code>/imu</code></td><td><code>sensor_msgs/Imu</code></td><td>Gyro and accelerometer, frame <code>imu_link</code>, 20 Hz</td></tr>
+        <tr><td><code>/scan</code></td><td><code>sensor_msgs/LaserScan</code></td><td>360 beams, 0.10 to 12 m, frame <code>base_scan</code>, about 6 Hz, best-effort QoS</td></tr>
+        <tr><td><code>/joint_states</code></td><td><code>sensor_msgs/JointState</code></td><td>Wheel angles and speeds, 20 Hz</td></tr>
+        <tr><td><code>/camera/…</code></td><td></td><td>See <a href="#camera">Camera</a></td></tr>
+    </tbody>
+</table></div>
+<div class="table-wrap"><table>
+    <thead><tr><th>Service</th><th>Type</th><th>Notes</th></tr></thead>
+    <tbody>
+        <tr><td><code>/sqbot/calibrate_imu</code></td><td><code>std_srvs/Trigger</code></td><td>Re-measures the gyro bias (2 to 4 s). The robot must stand still.</td></tr>
+    </tbody>
+</table></div>
+<p><strong>Frames:</strong> <code>map</code> → <code>odom</code> → <code>base_footprint</code> → <code>base_link</code> → <code>base_scan</code>, <code>imu_link</code>, <code>camera_link</code>, <code>wheel_left_link</code>, <code>wheel_right_link</code>. <code>map</code> → <code>odom</code> comes from Cartographer or AMCL.</p>
+<p><strong>Robot:</strong> 25 × 27 × 11 cm, about 2.8 kg, 65 mm wheels.</p>
+</section>
+
+<!-- ============================================================ FIRMWARE -->
+<section id="firmware">
+<h2>12. Firmware</h2>
+<p>The motor controller runs only the wheels and sensors: per-wheel speed loops at 100 Hz with left–right sync, encoders and the IMU. Kinematics and odometry run in ROS 2 on the robot computer.</p>
+<h3>Update</h3>
+<pre><code>sudo systemctl stop sqbot
+cd ~/sqbot_ws/src/sqbot/sqbot_firmware
+git pull
+SQBOT_ROS_DISTRO=<span class="dS">jazzy</span> bash scripts/build_firmware.sh upload
+sudo systemctl start sqbot</code></pre>
+<p><code>build_firmware.sh</code> without <code>upload</code> only builds; <code>clean</code> rebuilds micro-ROS from scratch. If the upload fails with "No serial data received", flash the built image with esptool instead:</p>
+<pre><code>~/.pio-venv/bin/pip install esptool
+~/.pio-venv/bin/esptool.py --chip esp32s3 --port /dev/sqbot_base --no-stub write_flash 0x10000 .pio/build/<span class="dS">jazzy</span>/firmware.bin</code></pre>
+<h3>Safety stops</h3>
+<ul>
+    <li><strong>No commands:</strong> motors stop 0.5 s after the last command.</li>
+    <li><strong>Lost link:</strong> if the robot computer or the agent goes away, the motors stop and the controller waits to reconnect.</li>
+    <li><strong>Tipped over:</strong> motors switch off above 45° tilt and stay off until the command goes to zero.</li>
+    <li><strong>IMU failure:</strong> motors are held stopped until the IMU answers again.</li>
+    <li><strong>Bad commands:</strong> invalid (NaN) speeds stop the wheels; too-fast commands are scaled down on both wheels together, so the robot keeps its curve.</li>
+</ul>
+</section>
+
+<!-- ============================================================ CALIBRATION -->
+<section id="calibration">
+<h2>13. Calibration</h2>
+<h3>Gyro</h3>
+<p>The gyro calibrates itself at power-up and whenever the wheels stand still. If <code>/odom</code> shows the robot turning while it isn't, or it was moved during power-up, recalibrate with the robot still:</p>
+<pre><code>ros2 service call /sqbot/calibrate_imu std_srvs/srv/Trigger</code></pre>
+<h3>Wheels</h3>
+<p>Wheel radius and track width, with their calibration multipliers, are in <code>sqbot_bringup/param/sqbot_controllers.yaml</code>:</p>
+<ul>
+    <li><strong>Distance:</strong> drive 1 m by odometry and measure the real distance with a tape. Multiply <code>left_wheel_radius_multiplier</code> and <code>right_wheel_radius_multiplier</code> by <em>real ÷ odometry</em>.</li>
+    <li><strong>Turning:</strong> spin in place a few full turns and compare the angle from <code>/odom_wheels</code> with the gyro or a mark on the floor. Multiply <code>wheel_separation_multiplier</code> by <em>odometry ÷ real</em>.</li>
+</ul>
+<p>Rebuild and restart the service after a change: <code>colcon build --packages-select sqbot_bringup &amp;&amp; sudo systemctl restart sqbot</code>.</p>
+</section>
+
+<!-- ============================================================ TROUBLESHOOTING -->
+<section id="troubleshooting">
+<h2>14. Troubleshooting</h2>
+<dl class="faq">
+    <dt>The PC doesn't see the robot's topics</dt>
+    <dd>Check <code>ROS_DOMAIN_ID=3</code> on both, and that both are on the same network. Run <code>ros2 daemon stop</code> and try again. If <code>ros2 topic list</code> shows only <code>/parameter_events</code> and <code>/rosout</code>, the network blocks multicast: use a router or phone hotspot.</dd>
+
+    <dt>"sequence size exceeds remaining buffer" on the PC</dt>
+    <dd>Printed when a Humble PC talks to a robot on a newer distribution. It's harmless: topics and services still work.</dd>
+
+    <dt>The robot doesn't move</dt>
+    <dd>On the robot, <code>journalctl -u sqbot -f</code> shows errors. Check the motor controller is connected: <code>ls /dev/sqbot_base</code>. Check commands arrive: <code>ros2 topic echo /cmd_vel</code>.</dd>
+
+    <dt>The robot drifts or turns on its own in RViz</dt>
+    <dd>The gyro calibrated while the robot was moving. Keep it still and call <code>/sqbot/calibrate_imu</code> (see <a href="#calibration">Calibration</a>).</dd>
+
+    <dt>No LiDAR scan</dt>
+    <dd>Check <code>dtparam=uart0=on</code> is in <code>/boot/firmware/config.txt</code>, that <code>/dev/ttyAMA0</code> exists and that your user is in the <code>dialout</code> group.</dd>
+
+    <dt>The service starts late after power-up</dt>
+    <dd>It waits up to 60 s for network time, because the robot computer has no clock battery. Without internet it starts after the wait.</dd>
+
+    <dt>Cartographer and Nav2 fight over the map</dt>
+    <dd>Stop Cartographer before you launch navigation; both publish <code>map</code> → <code>odom</code>.</dd>
+</dl>
+<p>Still stuck? Write to <a href="mailto:info@stateq.in?subject=SQ-Bot%20support">info@stateq.in</a>.</p>
+</section>
+
+            </article>
+        </div>
+
+        <section id="contact" class="contact">
+            <div class="container contact-grid" data-reveal>
+                <div class="contact-intro">
+                    <p class="eyebrow">Questions about SQ-Bot</p>
+                    <h2 class="contact-title">Tell us what you need.</h2>
+                    <p class="contact-alt">We reply within two working days. Or write to <a href="mailto:info@stateq.in">info@stateq.in</a>.</p>
+                </div>
+                <form class="contact-form" name="contact" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="website">
+                    <input type="hidden" name="form-name" value="contact" />
+                    <input type="hidden" name="page" value="docs.html" />
+                    <p class="hp" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off" /></label></p>
+                    <div class="field-row">
+                        <label class="field"><span>Name</span><input name="name" autocomplete="name" required /></label>
+                        <label class="field"><span>Email</span><input type="email" name="email" autocomplete="email" required /></label>
+                    </div>
+                    <div class="field-row">
+                        <label class="field"><span>Organisation <em>(optional)</em></span><input name="organisation" autocomplete="organization" /></label>
+                        <label class="field"><span>Interested in</span>
+                            <select name="interest">
+                                <option>Inspection drone</option>
+                                <option selected>SQ-Bot</option>
+                                <option>SQ-Arm</option>
+                                <option>Something else</option>
+                            </select>
+                        </label>
+                    </div>
+                    <label class="field"><span>Message</span><textarea name="message" rows="5" required></textarea></label>
+                    <div class="form-foot">
+                        <button type="submit" class="btn">Send message <span aria-hidden="true">→</span></button>
+                        <p class="form-status" role="status" aria-live="polite"></p>
+                    </div>
+                </form>
+            </div>
+        </section>
     </main>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <img class="on-dark" src="./assets/Navigation.svg" alt="" width="56" height="56" />
+                <img class="on-light" src="./assets/Navigationclr.svg" alt="" width="56" height="56" />
+                <div>
+                    <p>StateQ Dynamics Pvt. Ltd.</p>
+                    <p class="muted">Incubated at TECHIN, IIT Palakkad</p>
+                </div>
+            </div>
+            <nav class="footer-links mono" aria-label="Products">
+                <a href="./drone.html">Inspection drone</a>
+                <a href="./sqbot.html">SQ-Bot</a>
+                <a href="./docs.html">SQ-Bot docs</a>
+                <a href="mailto:info@stateq.in">info@stateq.in</a>
+            </nav>
+            <p class="muted mono">© <span id="year">2026</span> All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Distro switcher: fills the distro-dependent words in the commands. The robot computer needs Ubuntu 24.04+,
+        // so with a Humble PC it runs Jazzy (the "dS*" fields).
+        (() => {
+            const D = {
+                humble: { d: 'humble', N: 'Humble', U: '22.04', Gz: 'Gazebo Classic 11', S: 'jazzy' },
+                jazzy: { d: 'jazzy', N: 'Jazzy', U: '24.04', Gz: 'Gazebo Harmonic', S: 'jazzy' },
+                lyrical: { d: 'lyrical', N: 'Lyrical', U: '26.04', Gz: 'Gazebo Jetty', S: 'lyrical' },
+            };
+            const set = (name) => {
+                const v = D[name] || D.jazzy, s = D[v.S];
+                const fill = { d: v.d, dN: v.N, dU: v.U, dGz: v.Gz, dS: s.d, dSN: s.N, dSU: s.U };
+                for (const [cls, text] of Object.entries(fill)) document.querySelectorAll('.' + cls).forEach((el) => { el.textContent = text; });
+                document.querySelectorAll('[data-only]').forEach((el) => { el.hidden = el.dataset.only !== v.d; });
+                document.querySelectorAll('[data-distro]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.distro === v.d)));
+                try { localStorage.setItem('sqbot-distro', v.d); } catch (e) {}
+            };
+            document.querySelectorAll('[data-distro]').forEach((b) => b.addEventListener('click', () => set(b.dataset.distro)));
+            let saved = null;
+            try { saved = new URLSearchParams(location.search).get('distro') || localStorage.getItem('sqbot-distro'); } catch (e) {}
+            set(saved);
+
+            // Copy buttons on code blocks.
+            document.querySelectorAll('.docs-body pre').forEach((pre) => {
+                const b = document.createElement('button');
+                b.type = 'button'; b.className = 'copy mono'; b.textContent = 'Copy';
+                b.addEventListener('click', () => navigator.clipboard.writeText(pre.querySelector('code').innerText.trimEnd())
+                    .then(() => { b.textContent = 'Copied'; setTimeout(() => { b.textContent = 'Copy'; }, 1500); }));
+                pre.appendChild(b);
+            });
+
+            // Contents open beside the text on wide screens, folded on phones.
+            const toc = document.querySelector('.docs-toc');
+            if (matchMedia('(min-width: 961px)').matches) toc.open = true;
+        })();
+    </script>
+    <script defer src="./assets/vendor/gsap/gsap.min.js"></script>
+    <script defer src="./assets/vendor/gsap/ScrollTrigger.min.js"></script>
+    <script type="module" src="./main.js?v=46"></script>
 </body>
+
 </html>
